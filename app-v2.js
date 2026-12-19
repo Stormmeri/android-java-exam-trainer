@@ -8,6 +8,18 @@ const extraLessons = GUIDE.extras || [];
 const examTopicsExtra = GUIDE.examTopics || [];
 const examGuide = window.EXAM_GUIDE || [];
 const bank = window.EXAM_BANK || [];
+const bankTopicIds = new Map();
+bank.forEach(function(q){
+  if(!bankTopicIds.has(q.category)) bankTopicIds.set(q.category, bankTopicIds.size+1);
+  if(!q.topicNo) q.topicNo = bankTopicIds.get(q.category);
+});
+const categorySelect = document.getElementById("quizCategory");
+if(categorySelect){
+  categorySelect.innerHTML = "";
+  [["all","Все разделы"]].concat([...new Set(bank.map(q=>q.category))].sort().map(c=>[c,c])).forEach(function(pair){
+    const option=document.createElement("option");option.value=pair[0];option.textContent=pair[1];categorySelect.appendChild(option);
+  });
+}
 const HISTORY_KEY = "androidJavaExamV3History";
 let currentArea = "study";
 let studyFilter = "all";
@@ -917,4 +929,4 @@ if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   });
 }
-})();
+})();\n

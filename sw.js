@@ -1,4 +1,4 @@
-const CACHE_NAME = "android-java-study-v4";
+﻿const CACHE_NAME = "android-java-study-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -35,3 +35,4 @@ self.addEventListener("fetch",event=>{
     });
   }));
 });
+\n
