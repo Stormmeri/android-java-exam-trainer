@@ -2,294 +2,781 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Экзамен Android Java — тренажёр</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17253d">
+<meta name="description" content="Бесплатный справочник и экзаменационный тренажёр Android Studio и Java. 27 лекций, практики 8–12, ContentProvider, JSON и подробная статистика тестирования.">
+<title>Android Java — учебный справочник и экзаменационный тренажёр</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#dce2ec;--blue:#2859bd;--right:#16834b;--rightbg:#e9f8ef;--wrong:#c03636;--wrongbg:#fff0f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:#15233d;color:#fff;padding:22px max(18px,calc((100vw - 980px)/2))}
-header h1{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:0 0 7px}header p{margin:0;color:#d4def0}
-main{max-width:980px;margin:22px auto;padding:0 16px 48px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #1d2b4410}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 13px;background:#fff;color:var(--ink)}
-button{cursor:pointer}button:disabled{cursor:default;opacity:.8}
-.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:650}
-.subtle{background:#f7f9fc}
-#progress{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:13px 0}
-#bar{height:100%;width:0;background:var(--blue);transition:width .2s}
-.meta{color:var(--muted);font-size:14px}
-#question{font-size:22px;line-height:1.35;margin:12px 0 18px;font-weight:720}
+:root{
+ --bg:#f4f6fa;--surface:#fff;--surface-2:#edf2f8;--ink:#17243a;--muted:#52627a;
+ --line:#d9e1eb;--navy:#17253d;--blue:#2459a8;--blue-soft:#eaf1fc;
+ --green:#23734c;--green-soft:#eaf6ef;--red:#a83a3a;--red-soft:#fff0ef;
+ --amber:#865d12;--amber-soft:#fff6e3;--shadow:0 10px 28px rgba(24,41,66,.055);
+ --radius:18px;--content:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #e3a72d;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{left:10px}
+.topbar{background:var(--navy);color:#fff}
+.topbar-inner{max-width:var(--content);margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:#e8f0fb;color:#183459;display:grid;place-items:center;font-size:23px;font-weight:800;flex:none}
+.brand-title{font-size:17px;font-weight:800;line-height:1.2}
+.brand-subtitle{font-size:12px;color:#c5d2e6}
+.topnav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-tab{border:1px solid #52617a;background:transparent;color:#eaf0f9;padding:9px 14px;border-radius:11px;font-weight:700}
+.nav-tab[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.hero{background:linear-gradient(115deg,#203957,#294e75);color:#fff;padding:42px 24px 38px}
+.hero-inner{max-width:var(--content);margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:800;color:#d4e4f7}
+.hero h1{font-size:clamp(30px,4.7vw,48px);line-height:1.14;margin:12px 0 15px;max-width:770px}
+.hero p{margin:0;color:#e4edf7;max-width:780px;font-size:18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.action-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:12px 17px;text-decoration:none;font-weight:800}
+.action-primary{background:#fff;color:#203957}
+.action-secondary{background:rgba(255,255,255,.1);border-color:#8ba3c1;color:#fff}
+.hero-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary-tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:17px}
+.summary-tile strong{display:block;font-size:25px;line-height:1.2}
+.summary-tile span{font-size:13px;color:#dce7f3}
+main{max-width:var(--content);margin:26px auto 60px;padding:0 24px}
+.page{display:none}.page.active{display:block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.guide-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{padding:18px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.side-heading{font-size:19px;font-weight:850;margin:0 0 10px}
+.search-wrap{position:relative;margin:10px 0 12px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink)}
+.filter-select,.control-select{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:10px 12px;max-width:100%}
+.filter-select{width:100%;margin-bottom:13px}
+.nav-group{margin:12px 0}
+.nav-group-title{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:850;color:var(--muted);padding:6px 7px}
+.lesson-link{width:100%;display:block;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 9px;color:#29394f;font-size:14px;line-height:1.35}
+.lesson-link:hover{background:var(--surface-2)}
+.lesson-link[aria-current="page"]{background:var(--blue-soft);color:#194a8b;font-weight:800}
+.content-panel{padding:clamp(20px,3vw,34px);min-height:580px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px;font-weight:750;margin-bottom:8px}
+.pill{display:inline-block;background:var(--blue-soft);color:#214f8d;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}
+.content-panel h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:5px 0 16px}
+.content-panel h3{font-size:19px;margin:26px 0 8px;line-height:1.3}
+.content-panel p{margin:8px 0 14px}
+.simple-box{background:#edf5ff;border:1px solid #cfe0f8;border-left:5px solid #4779b5;border-radius:12px;padding:17px 18px;margin:16px 0 22px}
+.simple-box strong{display:block;margin-bottom:4px;color:#234c80}
+.content-section{margin-top:22px;padding-top:5px}
+.content-section ul,.content-section ol{padding-left:24px;margin:9px 0 14px}
+.content-section li{padding-left:3px;margin:7px 0}
+.code-card{background:#111c2c;color:#eaf0f7;border-radius:13px;margin:14px 0 20px;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#1c2a3e;color:#b9c9dd;font-size:12px}
+.copy-button{background:#344a65;color:white;border:1px solid #59708d;border-radius:8px;padding:5px 9px;font-size:12px}
+pre{margin:0;padding:16px;overflow:auto;white-space:pre;tab-size:4;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.note-box{background:var(--amber-soft);border-left:4px solid #d6a13a;padding:13px 15px;border-radius:9px;margin:14px 0}
+.mistake-box{background:var(--red-soft);border-left:4px solid #c35c54;padding:13px 15px;border-radius:9px;margin:14px 0}
+.check-box{background:var(--green-soft);border-left:4px solid #5b9c76;padding:13px 15px;border-radius:9px;margin:14px 0}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini-card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px}
+.mini-card strong{display:block;margin-bottom:4px}
+.detail-toggle{display:inline-flex;gap:8px;align-items:center;margin:14px 0 0;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#263c58;font-weight:750}
+.hidden-detail{display:none}
+.hidden-detail.open{display:block}
+.simple-mode #guideContent .detail-only{display:none}
+.simple-mode.show-details #guideContent .detail-only{display:block}
+.detail-reveal{display:none;margin:12px 0 18px}
+.simple-mode .detail-reveal{display:inline-flex}
+.entry-footer{display:flex;justify-content:space-between;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.text-button{border:1px solid var(--line);background:#fff;padding:10px 13px;border-radius:10px;color:#233b59;font-weight:750}
+.section-intro{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
+.section-intro h2{font-size:28px;line-height:1.2;margin:0 0 7px}
+.section-intro p{color:var(--muted);margin:0;max-width:850px}
+.test-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:16px}
+.test-settings,.test-card,.progress-card{padding:22px}
+.field-label{display:block;font-size:13px;color:var(--muted);font-weight:800;margin:0 0 6px}
+.test-settings select{width:100%;margin-bottom:14px}
+.test-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.start-test{width:100%;border:0;background:var(--blue);color:#fff;padding:13px 16px;border-radius:11px;font-weight:850}
+.tiny-hint{font-size:13px;color:var(--muted);margin-top:12px}
+.test-card{min-height:370px}
+.test-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:800}
+.progress-track{height:9px;background:#e7edf5;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.progress-fill{height:100%;background:#4379bd;width:0%;transition:width .15s}
+.question-topic{font-size:13px;color:var(--muted);margin-bottom:7px}
+.question-title{font-size:22px;line-height:1.35;font-weight:850;margin:0 0 17px}
 .answers{display:grid;gap:10px}
-.answer{width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);background:#fff;display:flex;gap:12px;align-items:flex-start}
-.answer .letter{display:inline-grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:#edf1f8;font-weight:700;color:#3a4b67}
-.answer.correct{border:2px solid var(--right);background:var(--rightbg)}
-.answer.correct .letter{background:var(--right);color:#fff}
-.answer.incorrect{border:2px solid var(--wrong);background:var(--wrongbg)}
-.answer.incorrect .letter{background:var(--wrong);color:#fff}
-#feedback{display:none;margin-top:16px;padding:15px;border-radius:12px;border:1px solid var(--line);background:#f7f9fc}
-#feedback.good{display:block;border-color:#a9dfbf;background:var(--rightbg)}
-#feedback.bad{display:block;border-color:#efb0b0;background:var(--wrongbg)}
-#feedback strong{display:block;margin-bottom:5px}
-.controls{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
-.stats{display:flex;gap:18px;flex-wrap:wrap}.stat{font-weight:700}.stat span{color:var(--muted);font-weight:400}
-footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
-h2{font-size:18px;margin:0 0 10px}.note{font-size:14px;color:var(--muted)}
-@media(max-width:600px){.panel{padding:15px}#question{font-size:19px}}
+.answer-option{width:100%;display:flex;gap:11px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 13px;color:var(--ink)}
+.answer-option:hover:not(:disabled){background:#f4f7fb;border-color:#aabbd1}
+.answer-letter{width:27px;height:27px;display:grid;place-items:center;flex:none;background:#edf1f6;border-radius:8px;font-weight:850}
+.answer-option.correct{background:var(--green-soft);border:2px solid #5d9c77}
+.answer-option.correct .answer-letter{background:var(--green);color:white}
+.answer-option.wrong{background:var(--red-soft);border:2px solid #c35c54}
+.answer-option.wrong .answer-letter{background:var(--red);color:white}
+.feedback{display:none;border:1px solid var(--line);background:#f7f9fc;padding:14px;border-radius:11px;margin-top:14px}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-soft);border-color:#b4d9c3}
+.feedback.bad{background:var(--red-soft);border-color:#e5b3b0}
+.test-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.primary-button{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 15px;font-weight:800}
+.secondary-button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:750}
+.result-panel{margin-top:16px;padding:22px}
+.result-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.score-ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4b83bd var(--score,0%),#e7edf5 0);position:relative}
+.score-ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.score-ring strong{position:relative;z-index:1;font-size:25px}
+.result-summary h3{margin:0 0 5px}
+.topic-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px}
+.topic-table th,.topic-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.topic-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.mini-track{height:8px;min-width:70px;border-radius:99px;background:#e8edf4;overflow:hidden}
+.mini-track span{height:100%;display:block;background:#5587be}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.stat-card strong{display:block;font-size:27px;line-height:1.2}
+.stat-card span{font-size:13px;color:var(--muted)}
+.progress-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.history-list{display:grid;gap:10px}
+.history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px}
+.history-item strong{display:block}
+.history-item small{color:var(--muted)}
+.empty-state{padding:24px;border:1px dashed #b7c4d4;border-radius:14px;color:var(--muted);background:#fafbfd;text-align:center}
+.privacy-note{font-size:13px;color:var(--muted);background:#f7f9fc;padding:13px;border-radius:10px;margin-top:14px}
+.footer{max-width:var(--content);margin:0 auto 30px;padding:0 24px;color:var(--muted);font-size:13px}
+.mode-switch{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.mode-switch input{width:18px;height:18px;accent-color:var(--blue)}
+body.simple-mode{font-size:18px}
+body.simple-mode .lesson-link{font-size:15px}
+body.simple-mode .content-panel p,body.simple-mode .content-panel li{line-height:1.75}
+@media(max-width:980px){
+ .hero-inner{grid-template-columns:1fr}.hero-summary{max-width:600px}
+ .guide-layout{grid-template-columns:280px minmax(0,1fr)}
+ .test-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ .topbar-inner{align-items:flex-start;flex-direction:column;padding:14px 16px}
+ .topnav{width:100%}.nav-tab{flex:1;padding:9px 8px;font-size:14px}
+ .hero{padding:30px 16px}.hero-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding:0 14px;margin-top:15px}
+ .guide-layout{grid-template-columns:1fr}
+ .sidebar{position:static;max-height:none}
+ .content-panel{min-height:0;padding:20px 17px}
+ .card-grid,.progress-layout{grid-template-columns:1fr}
+ .test-options{grid-template-columns:1fr}
+ .stat-grid{grid-template-columns:repeat(2,1fr)}
+ .result-head{grid-template-columns:1fr;justify-items:start}
+ .entry-footer{flex-direction:column}
+ .section-intro{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header>
-<h1>Android Studio · Java · экзаменационный тренажёр</h1>
-<p>Интерактивный тренажёр по 148 вопросам, практическим заданиям и дополнительным лекциям по Android Studio и Java.</p>
-</header>
-<main>
-<section class="panel">
-<div class="row">
-<div>
-<h2>Настройки теста</h2>
-<div class="note">Выбери тему или пройди весь банк. После каждого ответа сразу показывается правильный вариант и объяснение.</div>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">A</div>
+      <div><div class="brand-title">Android Studio · Java</div><div class="brand-subtitle">Справочник и подготовка к экзамену</div></div>
+    </div>
+    <nav class="topnav" aria-label="Основная навигация">
+      <button class="nav-tab" data-page="guide" aria-selected="true">Справочник</button>
+      <button class="nav-tab" data-page="test" aria-selected="false">Тест</button>
+      <button class="nav-tab" data-page="progress" aria-selected="false">Мой прогресс</button>
+    </nav>
+  </div>
 </div>
-<select id="category" aria-label="Тема теста">
-<option value="all">Все темы</option>
-<option value="core">Android и компоненты</option>
-<option value="lifecycle">Activity, Intent, Fragment</option>
-<option value="ui">XML и интерфейс</option>
-<option value="lists">Списки и адаптеры</option>
-<option value="threads">Потоки и AsyncTask</option>
-<option value="data">JSON, файлы и SQLite</option>
-<option value="system">Service, уведомления и системные компоненты</option>
-<option value="web">WebView и сеть</option>
-<option value="build">Gradle и сборка</option><option value="practical">Практические работы 8–12</option><option value="providers">ContentProvider и JSON</option>
-</select>
-</div>
-<div class="row" style="margin-top:16px">
-<div class="stats">
-<div class="stat" id="counter">Вопрос 1 / 60</div>
-<div class="stat"><span>Отвечено:</span> <b id="answered">0</b></div>
-<div class="stat"><span>Верно:</span> <b id="score">0</b></div>
-</div>
-<div class="row">
-<button id="shuffle" class="subtle">Перемешать</button>
-<button id="reset" class="subtle">Сбросить ответы</button>
-</div>
-</div>
-<div id="progress"><div id="bar"></div></div>
-<div class="meta" id="topic">Тема</div>
-<div id="question">Загрузка...</div>
-<div id="answers" class="answers"></div>
-<div id="feedback"></div>
-<div class="controls">
-<button id="prev" class="subtle">← Назад</button>
-<div class="row">
-<button id="next" class="primary">Следующий вопрос →</button>
-<button id="finish" class="subtle">Итоги</button>
-</div>
-</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">Учись спокойно · шаг за шагом</div>
+      <h1>Пойми Android и Java. Подготовься к теории и практике.</h1>
+      <p>Один сайт: понятный справочник по лекциям и практическим работам, примеры кода, подсказки для Android Studio и тренажёр с разбором ошибок.</p>
+      <div class="hero-actions">
+        <button class="action-button action-primary" data-open-page="guide">Начать со справочника</button>
+        <button class="action-button action-secondary" data-open-page="test">Проверить знания</button>
+      </div>
+    </div>
+    <div class="hero-summary" aria-label="Что находится на сайте">
+      <div class="summary-tile"><strong id="lessonCount">27</strong><span>основных лекций</span></div>
+      <div class="summary-tile"><strong id="questionCount">148</strong><span>вопросов в тесте</span></div>
+      <div class="summary-tile"><strong>8–12</strong><span>практические работы</span></div>
+      <div class="summary-tile"><strong>Java</strong><span>XML + Design / Palette</span></div>
+    </div>
+  </div>
 </section>
-<section class="panel" id="result" style="display:none">
-<h2>Результат попытки</h2>
-<p id="resultText"></p>
-<button id="backToTest" class="primary">Вернуться к тесту</button>
-</section>
-<section class="panel">
-<h2>Как работать с тренажёром</h2>
-<p>Не угадывай на скорость. Сначала прочитай вопрос, выбери ответ, затем вслух объясни, почему он правильный. Если ошибся — прочитай объяснение и попробуй сформулировать ответ своими словами. На экзамене важно уметь не только выбрать вариант, но и написать нужный код в Java.</p>
-<p class="note">Вопросы можно расширять новыми блоками. Банк вопросов расширен по реальным практическим работам 8–12, дополнительным лекциям и темам экзамена.</p>
-</section>
-<footer>Материал создан по твоим 27 лекциям и экзаменационному файлу. Java + XML, без Kotlin.</footer>
+
+<main id="main">
+  <section class="page active" id="page-guide" aria-labelledby="guideHeading">
+    <div class="section-intro">
+      <div><h2 id="guideHeading">Учебный справочник</h2><p>Выбери лекцию или практику слева. Начинай с блока «Простыми словами», а подробности и код открывай постепенно.</p></div>
+      <label class="mode-switch"><input type="checkbox" id="simpleMode" checked> Простой режим</label>
+    </div>
+    <div class="guide-layout">
+      <aside class="panel sidebar" aria-label="Оглавление справочника">
+        <h3 class="side-heading">Оглавление</h3>
+        <div class="search-wrap"><input type="search" id="guideSearch" placeholder="Найти тему или термин..." aria-label="Поиск по справочнику"></div>
+        <select id="guideFilter" class="filter-select" aria-label="Фильтр материалов">
+          <option value="all">Все материалы</option>
+          <option value="lessons">27 основных лекций</option>
+          <option value="practices">Практики 8–12</option>
+          <option value="extras">Дополнительные лекции Moodle</option>
+          <option value="examTopics">Дополнительные темы к экзамену</option>
+          <option value="project">Большая задача PlantCare</option>
+          <option value="glossary">Словарь терминов</option>
+        </select>
+        <nav id="lessonNav" aria-label="Темы справочника"></nav>
+      </aside>
+      <article class="panel content-panel" id="guideContent" aria-live="polite">
+        <p>Загружаю материалы…</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="page" id="page-test" aria-labelledby="testHeading">
+    <div class="section-intro">
+      <div><h2 id="testHeading">Экзаменационный тест</h2><p>Отвечай без спешки. После каждого ответа будет объяснение. В конце увидишь точность по темам и вопросы, которые стоит повторить.</p></div>
+    </div>
+    <div class="test-grid">
+      <section class="panel test-settings">
+        <h3 style="margin-top:0">Настройка попытки</h3>
+        <label class="field-label" for="testCategory">Тема</label>
+        <select class="control-select" id="testCategory">
+          <option value="all">Все темы</option>
+          <option value="core">Android и компоненты</option>
+          <option value="lifecycle">Activity, Intent и Fragment</option>
+          <option value="ui">XML и интерфейс</option>
+          <option value="lists">Списки и адаптеры</option>
+          <option value="threads">Потоки и AsyncTask</option>
+          <option value="data">JSON, файлы и SQLite</option>
+          <option value="system">Service и системные компоненты</option>
+          <option value="web">WebView и сеть</option>
+          <option value="build">Gradle и сборка</option>
+          <option value="practical">Практические работы и меню</option>
+          <option value="providers">ContentProvider и JSON</option>
+        </select>
+        <div class="test-options">
+          <div><label class="field-label" for="testLength">Длина теста</label><select class="control-select" id="testLength"><option value="all">Весь банк вопросов</option><option value="20">20 вопросов</option><option value="10">10 вопросов</option></select></div>
+          <div><label class="field-label" for="testOrder">Порядок</label><select class="control-select" id="testOrder"><option value="shuffle">Случайный</option><option value="normal">По порядку</option></select></div>
+        </div>
+        <button class="start-test" id="startTest">Начать тест</button>
+        <div class="tiny-hint">Можно пройти сначала одну тему, а потом весь банк. Таймера нет — думай столько, сколько нужно.</div>
+      </section>
+      <section class="panel test-card" id="questionCard">
+        <div class="empty-state">Выбери тему и нажми «Начать тест». Текущая попытка появится здесь.</div>
+      </section>
+    </div>
+    <section class="panel result-panel" id="testResult" hidden aria-live="polite"></section>
+  </section>
+
+  <section class="page" id="page-progress" aria-labelledby="progressHeading">
+    <div class="section-intro">
+      <div><h2 id="progressHeading">Мой прогресс</h2><p>Здесь собраны завершённые попытки, общий результат и темы, которые нужно повторить в первую очередь.</p></div>
+      <button class="secondary-button" id="clearHistory">Очистить историю</button>
+    </div>
+    <div id="progressContent"></div>
+    <div class="privacy-note">История хранится только в локальном хранилище этого браузера. Аккаунт не нужен; результаты не отправляются на сервер и не синхронизируются с другими устройствами.</div>
+  </section>
 </main>
+
+<footer class="footer">Учебный проект по материалам курса Android Studio и Java: 27 основных лекций, дополнительные страницы Moodle, практические работы 8–12 и пример экзаменационного задания. Визуальные элементы в практиках добавляются через Design / Palette; Java используется для логики.</footer>
+
+<script src="questions.js"></script>
+<script src="guide-data.js"></script>
+<script src="guide-data-2.js"></script>
+<script src="practice-data.js"></script>
+<script src="exam-topics.js"></script>
 <script>
-const bank = [
-{cat:'core',topic:'Android и компоненты',q:'Какие четыре типа компонентов Android-приложения считаются основными?',o:['Activity, Service, BroadcastReceiver, ContentProvider','Activity, View, Layout, Intent','Fragment, Adapter, Cursor, Service','Manifest, Gradle, APK, SDK'],a:0,e:'Четыре компонента — Activity (экран), Service (работа без собственного UI), BroadcastReceiver (приём широковещательных сообщений), ContentProvider (управляемый обмен данными). Fragment, View и Adapter — важные классы, но не четыре основных компонента приложения.'},
-{cat:'core',topic:'Android и компоненты',q:'Что такое AndroidManifest.xml?',o:['Файл, где хранится только XML-разметка экранов','Файл описания приложения: компоненты, разрешения, метаданные и настройки','Файл, куда Gradle сохраняет APK','Файл с Java-классами приложения'],a:1,e:'Manifest сообщает системе, что входит в приложение: Activity, Service, Receiver, разрешения uses-permission, intent-filter, тему, иконку, label и другие настройки. Разметки экранов обычно лежат в res/layout.'},
-{cat:'core',topic:'Android и компоненты',q:'Для чего нужен класс R, например R.layout.activity_main или R.id.saveButton?',o:['Это класс, который вручную пишет разработчик для хранения всех экранов','Это сгенерированный класс идентификаторов ресурсов проекта','Это база данных SQLite','Это главный класс приложения, который запускается первым'],a:1,e:'R генерируется системой сборки из ресурсов res. R.layout — разметки, R.id — идентификаторы View, R.string — строки, R.drawable — изображения, R.array — массивы. Класс R не нужно создавать вручную.'},
-{cat:'core',topic:'Android и компоненты',q:'Что такое Context в Android?',o:['Только ссылка на текущий экран приложения','Объект, предоставляющий доступ к ресурсам, системным службам и запуску компонентов','Объект SQLite Cursor','Способ хранения состояния Activity'],a:1,e:'Context — базовая точка доступа к окружению Android: ресурсы, getSystemService, запуск Activity/Service, доступ к файлам и т. п. Activity сама является Context. Application Context живёт дольше Activity и подходит для операций, не связанных с конкретным экраном.'},
-{cat:'core',topic:'Android и компоненты',q:'Что произойдёт, если вызвать findViewById() до setContentView() для View из activity_main.xml?',o:['View всегда найдётся','Сначала автоматически загрузится XML','Обычно получим null, потому что нужная разметка ещё не установлена','Android создаст новый View с таким id'],a:2,e:'Сначала в onCreate() устанавливаем макет: setContentView(R.layout.activity_main); затем ищем элементы: findViewById(R.id...). Если вызвать поиск до установки макета, элемента в текущем дереве View ещё нет.'},
-{cat:'core',topic:'Android и компоненты',q:'Какой слой Android непосредственно предоставляет приложению Java API фреймворка?',o:['Application Framework','Только Linux Kernel','Только HAL','Папка res'],a:0,e:'Упрощённая архитектура: Linux Kernel внизу; HAL даёт стандартизированный доступ к аппаратным модулям; Android Runtime и native libraries; Application Framework с Java API; сверху приложения. HAL — абстракция оборудования, а не слой экранов приложения.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Какая последовательность основных callback обычно происходит при первом открытии Activity?',o:['onResume → onCreate → onStart','onCreate → onStart → onResume','onStart → onStop → onCreate','onCreate → onPause → onDestroy'],a:1,e:'Типичный старт: onCreate() — создание и начальная настройка; onStart() — Activity становится видимой; onResume() — Activity на переднем плане и готова к взаимодействию.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Пользователь нажал Home и свернул Activity. Какова типичная последовательность?',o:['onPause → onStop','onDestroy → onCreate','onRestart → onResume','onCreate → onStop'],a:0,e:'При уходе с экрана обычно вызываются onPause(), затем onStop(). Activity не обязательно уничтожается: она может остаться в памяти и вернуться через onRestart() → onStart() → onResume().' },
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Пользователь нажал Back на текущей Activity. Что обычно произойдёт?',o:['Только onPause(), Activity остаётся поверх стека','onPause → onStop → onDestroy','onRestart → onStart → onResume','Activity превращается в Service'],a:1,e:'При обычном завершении текущей Activity Back удаляет её из back stack: onPause(), onStop(), onDestroy(). При повторном запуске экран будет создан заново через onCreate().' },
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Чем onPause() отличается от onStop()?',o:['Это полные синонимы','onPause — Activity теряет фокус/активность; onStop — Activity полностью скрыта','onStop вызывается раньше onPause','onPause вызывается только при удалении приложения'],a:1,e:'onPause — Activity больше не находится в состоянии активного взаимодействия, но может быть ещё частично видна. onStop — экран полностью невидим. В onPause не стоит выполнять долгие операции.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Как правильно открыть SecondActivity из MainActivity через явный Intent?',o:['new Activity(SecondActivity)','startActivity(new Intent(this, SecondActivity.class))','SecondActivity.open()','findViewById(SecondActivity.class)'],a:1,e:'Явный Intent указывает конкретный компонент: Intent intent = new Intent(MainActivity.this, SecondActivity.class); startActivity(intent);. Класс SecondActivity должен быть зарегистрирован в Manifest, обычно Android Studio делает это при создании Activity.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Как передать имя растения в другую Activity?',o:['intent.addText("name", name)','intent.putExtra("plant_name", name)','intent.setText(name)','intent.startActivity(name)'],a:1,e:'Данные передаются как extras: Intent intent = new Intent(this, DetailActivity.class); intent.putExtra("plant_name", name); startActivity(intent);. Получатель читает getIntent().getStringExtra("plant_name"). Ключ должен совпасть.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'В чём главное отличие Fragment от Activity?',o:['Fragment — самостоятельное приложение','Fragment — модульная часть интерфейса и поведения, размещаемая внутри Activity','Fragment всегда запускается через startService','Fragment не имеет жизненного цикла'],a:1,e:'Fragment — повторно используемый модуль экрана внутри Activity. У него собственный жизненный цикл, но он связан с жизненным циклом Activity-хозяина. Activity может содержать один или несколько Fragment.'},
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Какой callback Fragment обычно используют, чтобы привязать обработчики к уже созданным View?',o:['onViewCreated()','onStopService()','onItemClick()','onCreateOptionsMenu()'],a:0,e:'onViewCreated(View view, Bundle savedInstanceState) вызывается после создания View фрагмента. Здесь удобно искать кнопки через view.findViewById(...) и устанавливать listeners. Важно очищать ссылки на View в onDestroyView().' },
-{cat:'lifecycle',topic:'Activity, Intent, Fragment',q:'Могут ли два Fragment напрямую обращаться друг к другу как к соседним View?',o:['Да, всегда напрямую через findViewById','Нет, обычно взаимодействие организуют через Activity/общую модель или интерфейс','Только если у них одинаковый layout','Можно только через Service'],a:1,e:'В учебной схеме преподавателя ListFragment сообщает выбранный элемент Activity через интерфейс-слушатель, а Activity передаёт его DetailFragment. Это уменьшает жёсткую связанность фрагментов.'},
-{cat:'ui',topic:'XML и интерфейс',q:'Что такое ViewGroup?',o:['Контейнер, который может располагать внутри другие View','Только кнопка','Файл Manifest','База данных интерфейсов'],a:0,e:'View — отдельный элемент интерфейса (TextView, Button, EditText). ViewGroup — наследник View, который является контейнером и управляет дочерними View: LinearLayout, FrameLayout, ConstraintLayout и другие.'},
-{cat:'ui',topic:'XML и интерфейс',q:'Что означает android:id="@+id/plantName"?',o:['Удалить id plantName','Создать id plantName, если его ещё нет, и присвоить его элементу','Подключить строку из strings.xml','Добавить изображение plantName'],a:1,e:'@+id означает объявление нового id-ресурса (если он ещё не создан). Затем элемент можно получить в Java через findViewById(R.id.plantName). @id обычно ссылается на уже существующий id.'},
-{cat:'ui',topic:'XML и интерфейс',q:'Чем match_parent отличается от wrap_content?',o:['match_parent занимает доступное пространство родителя; wrap_content подбирает размер под содержимое','match_parent равен нулю; wrap_content равен экрану','Оба всегда задают фиксированные 48dp','match_parent задаёт текст, wrap_content — цвет'],a:0,e:'match_parent — растянуться по доступному размеру родителя. wrap_content — занять размер, достаточный для собственного содержимого. В ConstraintLayout для растяжения между constraints часто используют 0dp (MATCH_CONSTRAINT).' },
-{cat:'ui',topic:'XML и интерфейс',q:'Что лучше использовать для размеров кнопки и текста?',o:['px для всего','dp для размеров View и sp для размера текста','sp для отступов и px для текста','Только проценты'],a:1,e:'dp (density-independent pixels) помогает сохранять физический размер View на экранах с разной плотностью. sp учитывает настройки масштаба шрифта пользователя и обычно используется для текста.'},
-{cat:'ui',topic:'XML и интерфейс',q:'В чём разница между padding и margin?',o:['Padding — внешний отступ снаружи элемента; margin — внутренний','Padding — внутренний отступ между содержимым и границей View; margin — внешний отступ от соседей','Это одно и то же','Margin меняет цвет, padding меняет шрифт'],a:1,e:'Padding — пространство внутри элемента, вокруг его содержимого. Margin — расстояние снаружи элемента до соседних View или границы контейнера. В XML: android:padding и android:layout_margin.'},
-{cat:'ui',topic:'XML и интерфейс',q:'Что обязательно нужно для позиционирования View в ConstraintLayout?',o:['Как минимум одно горизонтальное и одно вертикальное ограничение','Только android:gravity','Всегда координаты x и y в пикселях','Только android:layout_weight'],a:0,e:'ConstraintLayout располагает View по constraints. Обычно каждому элементу нужно задать хотя бы одно горизонтальное и одно вертикальное ограничение относительно parent или другого View. 0dp часто означает растяжение между constraints.'},
-{cat:'ui',topic:'XML и интерфейс',q:'Для чего нужен метод setContentView(R.layout.activity_main)?',o:['Сохраняет базу данных','Устанавливает XML-разметку как интерфейс Activity','Запускает фоновый поток','Удаляет все View'],a:1,e:'setContentView загружает разметку и делает её корневым содержимым окна Activity. После вызова можно получать элементы этой разметки через findViewById().' },
-{cat:'ui',topic:'XML и интерфейс',q:'Как установить обработчик обычного нажатия кнопки в Java?',o:['button.setOnClickListener(v -> { ... });','button.onClick = true;','button.setTextListener();','button.startActivity();'],a:0,e:'setOnClickListener принимает OnClickListener. Внутри метода onClick(View v) выполняется действие. В старом синтаксисе: button.setOnClickListener(new View.OnClickListener(){ @Override public void onClick(View v){...} });' },
-{cat:'ui',topic:'XML и интерфейс',q:'Для чего нужен Toast?',o:['Для хранения записи в SQLite','Для краткого всплывающего сообщения без отдельного диалогового окна','Для фонового сервиса','Для создания Fragment'],a:1,e:'Toast — короткое системное сообщение, например Toast.makeText(this, "Сохранено", Toast.LENGTH_SHORT).show();. Для подтверждения важных действий и выбора вариантов лучше использовать Dialog/AlertDialog или DialogFragment.'},
-{cat:'lists',topic:'Списки и адаптеры',q:'Какие три части составляют простую схему ListView + Adapter?',o:['Виджет списка, источник данных и адаптер','Activity, Service и Manifest','SQLite, Gradle и APK','Только массив данных'],a:0,e:'ListView отображает строки; источник (массив, ArrayList, Cursor) содержит данные; Adapter связывает данные с View элементов списка.'},
-{cat:'lists',topic:'Списки и адаптеры',q:'Для чего нужен ArrayAdapter?',o:['Для соединения простого массива/списка с элементами списка, часто TextView','Для открытия Activity','Для создания базы SQLite','Для запроса в интернет'],a:0,e:'ArrayAdapter получает Context, ресурс layout элемента и набор данных. Затем устанавливается: listView.setAdapter(adapter). После изменения источника вызывают notifyDataSetChanged().' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Какая роль у RecyclerView.Adapter?',o:['Хранит AndroidManifest.xml','Создаёт ViewHolder и связывает данные с View элементов списка','Управляет Wi-Fi','Выполняет SQL-запросы самостоятельно'],a:1,e:'RecyclerView.Adapter создаёт ViewHolder в onCreateViewHolder() и связывает конкретные данные с ним в onBindViewHolder(). Количество элементов возвращает getItemCount().' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Какие основные части обычно нужны RecyclerView?',o:['RecyclerView, Adapter, ViewHolder и LayoutManager','Activity, Service и BroadcastReceiver','Manifest, Gradle и Cursor','Только TextView'],a:0,e:'RecyclerView — контейнер списка. Adapter связывает модель с элементами. ViewHolder держит ссылки на View одного элемента. LayoutManager располагает элементы (список, сетка и т. п.).' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Что делает notifyDataSetChanged() у адаптера?',o:['Создаёт базу данных заново','Сообщает списку, что набор данных изменился и отображение нужно обновить','Закрывает приложение','Запускает Service'],a:1,e:'После добавления/удаления/изменения данных адаптеру нужно сообщить об изменениях. notifyDataSetChanged() обновляет весь набор; более точные notifyItemInserted/Removed/Changed эффективнее.' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Зачем в кастомном ListView Adapter используют convertView и ViewHolder?',o:['Чтобы каждый раз создавать всё заново','Чтобы повторно использовать старую разметку и не искать View по id постоянно','Чтобы удалить источник данных','Чтобы передавать extras в Intent'],a:1,e:'convertView — ранее созданная строка, которую ListView может повторно использовать. ViewHolder кэширует ссылки на TextView/ImageView. Это уменьшает создание объектов и повторные findViewById, повышая производительность.' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Что означает position в onItemClick(AdapterView, View, int position, long id)?',o:['Индекс выбранного элемента в списке','ID приложения в Manifest','Номер Android API','Количество View на экране'],a:0,e:'position — позиция выбранного элемента в данных адаптера. parent — список, view — нажатая строка, id — идентификатор строки, если он предусмотрен адаптером.' },
-{cat:'lists',topic:'Списки и адаптеры',q:'Зачем RecyclerView использует ViewHolder?',o:['Чтобы держать ссылки на дочерние View элемента и переиспользовать их','Чтобы загружать интернет-страницы','Чтобы автоматически создавать SQLite таблицы','Чтобы хранить настройки Gradle'],a:0,e:'ViewHolder — оболочка для View одного элемента списка. Он позволяет RecyclerView переиспользовать уже созданные визуальные элементы при прокрутке вместо постоянного создания новых.' },
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Для чего в Android нужен фоновый поток?',o:['Чтобы выполнять долгую работу, не блокируя главный UI-поток','Чтобы рисовать кнопки напрямую','Чтобы менять разметку только из фонового потока','Чтобы заменить Manifest'],a:0,e:'UI-поток отвечает за отрисовку и обработку пользовательского ввода. Сеть, чтение больших файлов или тяжёлые вычисления нельзя выполнять на нём долго — интерфейс зависнет или возникнет ANR.'},
-{cat:'threads',topic:'Потоки и AsyncTask',q:'В AsyncTask<Params, Progress, Result> что означают три типа?',o:['Имя Activity, имя Service, имя Fragment','Входные параметры, тип прогресса, тип результата','Ширина, высота, цвет','SQL-команда, таблица, курсор'],a:1,e:'Params — данные, передаваемые в execute(); Progress — данные промежуточного прогресса; Result — тип результата doInBackground(), который получит onPostExecute().' },
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Где выполняется doInBackground() у AsyncTask?',o:['На главном UI-потоке','В фоновом рабочем потоке','В отдельной Activity','В AndroidManifest'],a:1,e:'doInBackground() предназначен для фоновой работы. Нельзя напрямую менять TextView или другие UI элементы из него. Для вывода результата используется onPostExecute() или промежуточный publishProgress().' },
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Какой метод AsyncTask вызывается на UI-потоке перед началом фоновой работы?',o:['onPreExecute()','doInBackground()','onUpgrade()','onBind()'],a:0,e:'Стандартный порядок: onPreExecute() на UI → doInBackground() в фоне → при необходимости onProgressUpdate() на UI → onPostExecute() на UI после результата.' },
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Для чего нужен publishProgress() внутри doInBackground()?',o:['Для вызова onProgressUpdate() с промежуточным прогрессом','Для сохранения базы данных','Для открытия нового Activity','Для остановки Gradle'],a:0,e:'publishProgress(values) отправляет прогресс, который затем приходит в onProgressUpdate() на UI-потоке. Там можно обновить ProgressBar или текст статуса.'},
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Можно ли обновлять TextView напрямую внутри doInBackground()?',o:['Да, всегда можно','Нет, UI нужно обновлять на главном потоке, например в onPostExecute()','Можно только если TextView пустой','Можно только после onDestroy()'],a:1,e:'Работа с View должна происходить на UI-потоке. В AsyncTask для конечного результата есть onPostExecute(Result); промежуточный прогресс показывают в onProgressUpdate().' },
-{cat:'threads',topic:'Потоки и AsyncTask',q:'Каков современный статус AsyncTask?',o:['Никогда не существовал','Deprecated начиная с Android API 30; для нового кода используют Executor/другие современные механизмы','Обязателен для каждой Activity','Заменяет Service'],a:1,e:'Для экзамена нужно знать AsyncTask по лекциям: Params, Progress, Result и четыре шага. Но официально API deprecated в Android 11 / API 30: документация рекомендует java.util.concurrent (например Executor).'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что представляет собой JSON-массив?',o:['Последовательность значений в квадратных скобках, например [{...},{...}]','Только один объект в круглых скобках','Java-класс Activity','Таблица SQLite без столбцов'],a:0,e:'JSON object — набор пар ключ:значение в фигурных скобках. JSON array — упорядоченная последовательность в квадратных скобках. В Android Java часто используют JSONArray и JSONObject.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Какой класс обычно читает JSON-массив в Android Java?',o:['JSONArray','RecyclerView','SQLiteCursor','IntentFilter'],a:0,e:'Например JSONArray array = new JSONArray(jsonText); затем для каждой позиции JSONObject obj = array.getJSONObject(i); и достают поля через getString("name"), getInt("days") и т. д.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Как правильно импортировать начальный JSON только при первом запуске приложения?',o:['Каждый раз удалять базу и загружать JSON заново','Проверить, пуста ли таблица SQLite; если пуста — прочитать JSON из assets и вставить записи','Не проверять и добавлять дубликаты при каждом открытии','Сохранить JSON в AndroidManifest'],a:1,e:'Сначала открываем БД и проверяем количество строк. Если таблица пуста, читаем assets/plants.json, парсим JSONArray и вставляем объекты. Иначе показываем уже сохранённые записи из SQLite.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Для чего нужен SQLiteOpenHelper?',o:['Для управления созданием и обновлением локальной SQLite базы','Для показа уведомлений','Для отображения списка','Для загрузки WebView'],a:0,e:'Создаётся класс-наследник SQLiteOpenHelper. onCreate(SQLiteDatabase db) создаёт таблицы при первом создании БД; onUpgrade(db, oldVersion, newVersion) обновляет схему при смене версии.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Когда вызывается SQLiteOpenHelper.onCreate()?',o:['При каждом нажатии на кнопку','Когда база данных создаётся впервые и открывается через helper','Только при удалении приложения','Когда экран поворачивается'],a:1,e:'onCreate вызывается при первом создании базы данных. SQL CREATE TABLE обычно пишут здесь. Для изменения существующей схемы используют onUpgrade().' },
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что такое Cursor в SQLite?',o:['Объект для последовательного чтения строк результата SQL-запроса','Рисунок кнопки','Сервис фоновой синхронизации','Тип Intent'],a:0,e:'Cursor указывает на текущую строку результата запроса. moveToFirst() перемещает на первую строку, moveToNext() — на следующую; getString()/getInt() читают столбцы по индексу.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что нужно проверить перед чтением первой строки Cursor?',o:['cursor.isVisible()','cursor.moveToFirst() вернул true','cursor.start()','cursor.onCreate()'],a:1,e:'Если запрос вернул пустой набор, moveToFirst() вернёт false. Нельзя читать столбцы у пустого Cursor. После работы Cursor обязательно закрывают.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Для чего нужен ContentValues?',o:['Контейнер пар столбец–значение для insert/update в SQLite','Для передачи картинок в WebView','Для хранения стилей XML','Для запуска Activity'],a:0,e:'ContentValues работает как набор ключ-значение: values.put("name", "Фикус"); values.put("interval_days", 7); затем db.insert("plants", null, values) или db.update(...).' },
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Какой метод SQLiteDatabase обычно используют для получения набора строк по SQL-запросу?',o:['rawQuery()','setContentView()','startService()','inflate()'],a:0,e:'rawQuery("SELECT * FROM plants", null) возвращает Cursor. execSQL() подходит для SQL-команд, не возвращающих строки результата (например CREATE TABLE, UPDATE без чтения результата). Для CRUD также есть insert/update/delete/query.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что означает INTEGER в типах SQLite?',o:['Строка','Целочисленное значение','Двоичное изображение','Цвет'],a:1,e:'В учебной схеме SQLite: INTEGER — целые числа; REAL — числа с плавающей точкой; TEXT — строки; BLOB — бинарные данные.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что обязательно делать с Cursor после завершения чтения?',o:['Оставить открытым навсегда','Закрыть его, чтобы освободить ресурсы','Преобразовать в Intent','Перезапустить Activity'],a:1,e:'Cursor держит ресурсы. Его закрывают после чтения (обычно в finally или try-with-resources, если доступно). Также закрывают другие используемые ресурсы, чтобы избежать утечек.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Какой SQL нужен, чтобы добавить новое растение в таблицу plants?',o:['INSERT INTO plants (...) VALUES (...)','SELECT FROM plants','DROP DATABASE plants','OPEN plants'],a:0,e:'INSERT добавляет строку. В Android удобнее использовать ContentValues и db.insert("plants", null, values). SELECT читает данные, UPDATE изменяет, DELETE удаляет.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Чем внутреннее хранилище приложения отличается от общего внешнего?',o:['Внутренние файлы приложения по умолчанию доступны только этому приложению; внешнее хранилище имеет отдельные правила доступа и может быть общим/разделяемым','Внутреннее хранилище всегда в интернете','Внешнее хранилище — это SQLite','Разницы нет'],a:0,e:'openFileOutput()/openFileInput() работают с private files приложения. getExternalFilesDir() возвращает каталог файлов приложения на внешнем хранилище. Для общих файлов современных Android действуют scoped storage и системные средства выбора файлов.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что делает MODE_APPEND при openFileOutput()?',o:['Перезаписывает файл с начала','Добавляет новые данные в конец существующего файла','Удаляет файл','Делает файл доступным всем приложениям'],a:1,e:'MODE_PRIVATE создаёт/перезаписывает приватный файл приложения. MODE_APPEND дописывает байты в конец существующего файла.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Чем Service отличается от Activity?',o:['Service имеет обязательный экран, Activity — нет','Service не имеет собственного UI и предназначен для работы без экрана','Service — это XML-файл','Activity не может взаимодействовать с Service'],a:1,e:'Service — компонент без собственного интерфейса. Он может выполнять работу, когда пользователь не находится непосредственно на экране сервиса. Но Service сам по себе не создаёт отдельный поток.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Создаёт ли Service отдельный рабочий поток автоматически?',o:['Да, всегда','Нет, callbacks Service обычно выполняются на главном потоке процесса','Только если Service назван MainService','Только при наличии SQLite'],a:1,e:'Это частая ловушка экзамена. Service по умолчанию работает на main thread процесса. Долгую работу нужно перенести в Thread/Executor/другой механизм, иначе UI может зависнуть и появится ANR.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Какой callback вызывается при старте обычного started Service?',o:['onStartCommand()','onViewCreated()','onItemClick()','onUpgrade()'],a:0,e:'При вызове startService(Intent) система создаёт сервис, если нужно, и вызывает onStartCommand(). При binding вызывается onBind(). onCreate() вызывается при первом создании экземпляра.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Что означает START_NOT_STICKY?',o:['Сервис обязательно перезапустить с тем же Intent','Если система убьёт сервис, не нужно автоматически создавать его снова без нового запроса','Сервис никогда не остановится','Сервис привязан к Activity навсегда'],a:1,e:'START_NOT_STICKY означает, что после уничтожения процесса сервис не требуется автоматически перезапускать без нового явного запроса. START_STICKY и START_REDELIVER_INTENT задают другие варианты восстановления.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Что должен сделать разработчик, чтобы показать обычное уведомление на Android 8 и новее?',o:['Создать NotificationChannel до отправки уведомления','Только вывести Toast','Зарегистрировать RecyclerView','Добавить строку в strings.xml'],a:0,e:'На Android 8.0 (API 26)+ для обычных уведомлений нужен NotificationChannel. Для Android 13+ (API 33+) дополнительно требуется runtime-разрешение POST_NOTIFICATIONS для большинства уведомлений.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Для чего нужен BroadcastReceiver?',o:['Для получения широковещательных сообщений от системы или приложений','Для отображения списка','Для компиляции Java','Для хранения JSON-файла'],a:0,e:'BroadcastReceiver получает сообщения о событиях, например о завершении загрузки или системных изменениях. Долгую работу из onReceive() нужно планировать через подходящий механизм, потому что callback должен быстро завершаться.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Что такое ContentProvider?',o:['Компонент, предоставляющий структурированные данные другим компонентам/приложениям через стандартизованный интерфейс','Контейнер View','Инструмент Gradle','Метод Activity'],a:0,e:'ContentProvider предоставляет данные через content URI и операции CRUD. Другие приложения обращаются к нему через ContentResolver с учётом разрешений. Пример — контакты Android.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Для чего нужен Parcelable?',o:['Для эффективной упаковки объектов в Parcel для передачи между Android-компонентами','Для создания таблиц SQLite','Для отрисовки кнопок','Для запуска Gradle'],a:0,e:'Parcelable — Android-интерфейс сериализации объекта в Parcel: описывают writeToParcel(), describeContents() и статический CREATOR. Его используют для передачи собственных объектов через Intent/Bundle. Все поля должны корректно записываться и читаться в том же порядке.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'В чём роль PendingIntent в уведомлении?',o:['Представляет отложенное действие, которое система сможет выполнить при нажатии','Создаёт базу данных','Заменяет AndroidManifest','Обновляет RecyclerView'],a:0,e:'PendingIntent — токен, позволяющий другому системному компоненту выполнить заранее подготовленный Intent от имени приложения, например открыть DetailActivity при нажатии на уведомление.'},
-{cat:'web',topic:'WebView и сеть',q:'Что такое WebView?',o:['View-компонент, который отображает веб-страницу внутри приложения','Отдельный браузер с адресной строкой и вкладками','Система сборки','SQL-таблица'],a:0,e:'WebView — компонент интерфейса для показа web-контента внутри Activity. Сам по себе не является полнофункциональным браузером с адресной строкой и вкладками.'},
-{cat:'web',topic:'WebView и сеть',q:'Как загрузить страницу в WebView в Java?',o:['webView.loadUrl("https://example.com");','webView.setContentView();','startService("https://example.com");','Intent.openUrl();'],a:0,e:'Сначала в XML объявляют WebView, в Activity получают его через findViewById(), затем вызывают loadUrl(). Для сетевого доступа в Manifest нужна permission INTERNET.'},
-{cat:'web',topic:'WebView и сеть',q:'Включён ли JavaScript в WebView по умолчанию?',o:['Да, всегда','Нет, по умолчанию выключен; включать только если он действительно нужен','Он включается через Gradle автоматически','JavaScript не поддерживается'],a:1,e:'JavaScript выключен по умолчанию. При необходимости: webView.getSettings().setJavaScriptEnabled(true). Не включай его без нужды, особенно при загрузке неизвестного контента.'},
-{cat:'web',topic:'WebView и сеть',q:'Для чего нужен WebViewClient?',o:['Для управления навигацией и событиями загрузки страниц внутри WebView','Для создания уведомлений','Для работы с SQLite','Для создания списка элементов'],a:0,e:'WebViewClient помогает обрабатывать переходы и события загрузки/ошибок страницы. WebChromeClient отвечает за дополнительные браузерные возможности, например JavaScript dialogs, прогресс и окна.'},
-{cat:'web',topic:'WebView и сеть',q:'Почему опасно вызывать addJavascriptInterface() для WebView с неизвестным HTML?',o:['Потому что JavaScript может получить доступ к опубликованным методам Java-объекта приложения','Потому что WebView удалит базу данных','Потому что экран станет горизонтальным','Потому что отключится Gradle'],a:0,e:'addJavascriptInterface() предоставляет JavaScript доступ к методам объекта Java, отмеченным @JavascriptInterface. Если загруженный контент недоверенный, он может вызвать эти методы. Используй интерфейс только для доверенного содержимого и минимальный API.'},
-{cat:'web',topic:'WebView и сеть',q:'Какое разрешение обычно нужно для загрузки страницы из интернета?',o:['android.permission.INTERNET','android.permission.CAMERA','android.permission.READ_CONTACTS','android.permission.VIBRATE'],a:0,e:'В Manifest добавляют <uses-permission android:name="android.permission.INTERNET" />. Это обычное install-time permission, отдельный диалог пользователя для него не требуется.'},
-{cat:'build',topic:'Gradle и сборка',q:'Что такое Gradle в Android Studio?',o:['Система автоматизации сборки: обрабатывает настройки проекта, зависимости и задачи сборки','Графический редактор XML','СУБД','Компонент, который показывает уведомления'],a:0,e:'Gradle читает build-файлы, выполняет задачи, разрешает зависимости и организует сборку. Android Gradle Plugin добавляет к Gradle специальные возможности сборки Android-приложений.'},
-{cat:'build',topic:'Gradle и сборка',q:'Для чего нужен модульный build.gradle (например app/build.gradle)?',o:['Для настроек конкретного модуля: плагины, SDK, defaultConfig, buildTypes и dependencies','Только для текста приложения','Для регистрации Activity вместо Manifest','Для хранения фотографий'],a:0,e:'Корневой build.gradle обычно содержит общие версии плагинов. app/build.gradle описывает конкретный Android-модуль: applicationId, compileSdk, minSdk, targetSdk, versionCode, versionName, buildTypes, dependencies.'},
-{cat:'build',topic:'Gradle и сборка',q:'Что означает implementation в блоке dependencies?',o:['Подключение библиотеки/модуля как зависимости для компиляции и выполнения приложения','Публикация приложения в Google Play','Создание Activity','Разрешение доступа к интернету'],a:0,e:'implementation добавляет зависимость, необходимую модулю. Например implementation "androidx.recyclerview:recyclerview:...". Gradle должен найти библиотеку в подключённых репозиториях.'},
-{cat:'build',topic:'Gradle и сборка',q:'Для чего нужен Gradle Wrapper (gradlew / gradlew.bat)?',o:['Чтобы запускать сборку с указанной в проекте версией Gradle без ручной установки этой версии','Чтобы хранить ресурсы XML','Чтобы открыть приложение на смартфоне','Чтобы передавать данные между Activity'],a:0,e:'Wrapper — скрипт запуска, который использует Gradle distribution, закреплённый в gradle/wrapper/gradle-wrapper.properties. Это помогает команде использовать одинаковую версию Gradle.'},
-{cat:'build',topic:'Gradle и сборка',q:'Что означает minSdk в Android-конфигурации?',o:['Минимальную версию Android API, на которой приложение рассчитано запускаться','Самую новую версию Android Studio','Размер APK в мегабайтах','Минимальное количество Activity'],a:0,e:'minSdk задаёт минимальный API уровень устройства для установки. targetSdk сообщает, для какого поведения Android приложение адаптировано. compileSdk определяет API, доступные при компиляции.'},
-{cat:'build',topic:'Gradle и сборка',q:'Что происходит при сборке Android-приложения в общих чертах?',o:['Ресурсы и код обрабатываются, Java компилируется, байткод преобразуется в DEX, приложение упаковывается и подписывается','Только XML копируется в телефон','Только запускается MainActivity','Gradle преобразует APK обратно в Java'],a:0,e:'Упрощённо: Gradle/AGP объединяют source code, ресурсы, manifest и зависимости; Java-код компилируется в bytecode, D8/R8 делает DEX и оптимизацию; затем ресурсы и DEX упаковываются в APK/AAB, выполняется подпись.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Для чего нужен метод SQLiteDatabase.update()?',o:['Для изменения существующих строк по заданному условию','Для чтения всех строк','Для создания Activity','Для удаления приложения'],a:0,e:'update(table, values, whereClause, whereArgs) обновляет поля в строках, подходящих под условие. delete() удаляет строки, insert() добавляет. WHERE условие важно, иначе можно обновить все строки.'},
-{cat:'data',topic:'JSON, файлы и SQLite',q:'Что лучше передавать в Intent при переходе к экрану редактирования растения?',o:['Сам весь SQLiteDatabase объект','Идентификатор записи растения, затем заново загрузить запись из SQLite','Все строки базы как один TextView','Путь к APK'],a:1,e:'Передают стабильный идентификатор: putExtra("plant_id", plant.getId()). DetailActivity читает id и запрашивает нужное растение из SQLite. Это проще и надёжнее, чем пытаться передать целую базу.'},
-{cat:'system',topic:'Service, уведомления и системные компоненты',q:'Может ли обычный Service гарантировать точное срабатывание каждый день, даже если приложение выгружено?',o:['Да, Service бесконечно работает всегда','Нет, обычный Service не является точным планировщиком; для устойчивой периодической работы нужны подходящие системные API','Да, если добавить Toast','Нет, потому что SQLite не поддерживает даты'],a:1,e:'Service — компонент для выполнения работы без UI, но не вечный таймер. Современный Android ограничивает фоновые процессы. Для отложенной и повторяемой работы рассматривают WorkManager или AlarmManager; на экзамене объясни идею Service и его ограничения.'},
-{cat:'web',topic:'WebView и сеть',q:'Почему нельзя выполнять HttpURLConnection и долгий разбор ответа в UI-потоке?',o:['Потому что сеть и долгие операции блокируют обработку UI и могут вызвать ANR/NetworkOnMainThreadException','Потому что Java не умеет работать с интернетом','Потому что Cursor запрещён','Потому что WebView работает только в фоне'],a:0,e:'Сетевой запрос, чтение InputStream и разбор большого ответа выполняют в фоновом потоке (например ExecutorService или учебный AsyncTask). UI обновляют после получения результата на главном потоке.'},{cat:'practical',topic:'Практические работы 9–12',q:'Зачем в работе 9_2 преподаватель предлагает создать отдельный класс FuelInfo?',o:['Чтобы хранить данные одной заправки как один объект с полями разных типов','Чтобы автоматически создать XML-разметку','Чтобы заменить все Activity одним экраном','Чтобы выполнять SQL-запросы без базы данных'],a:0,e:'Одна заправка — это не одно значение: у неё есть вид топлива, цена, объём и сумма. Класс FuelInfo объединяет эти связанные поля в один объект. Это проще и безопаснее, чем хранить все характеристики в разных строках или разрозненных массивах.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что даёт ArrayList<FuelInfo> в приложении АЗС?',o:['Хранит несколько объектов FuelInfo — по одному на каждую заправку','Хранит только один вид топлива','Автоматически создаёт базу SQLite','Заменяет обработчики RadioButton'],a:0,e:'ArrayList — динамический список. В него добавляют новый объект после каждой заправки через add(). Тип FuelInfo указывает, что в списке лежат объекты этой модели, а не произвольные строки.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Почему FuelInfo реализует Serializable в учебном примере передачи списка через Intent?',o:['Чтобы объект можно было упаковать и передать через механизм сериализации','Чтобы объект автоматически сохранялся в SQLite','Чтобы объект стал XML-разметкой','Чтобы не создавать конструктор'],a:0,e:'Serializable позволяет сериализовать объект в последовательность байтов для передачи через Bundle/Intent. Важно: это способ из учебного примера преподавателя. В Android также часто используют Parcelable; для экзамена нужно понимать оба термина и следовать формату задания.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Какой метод Intent специально предназначен для передачи ArrayList<String> как extra?',o:['putStringArrayListExtra("products", list)','setContentView(list)','findViewById(list)','setAdapter(list)'],a:0,e:'Для ArrayList<String> применяют putStringArrayListExtra("products", list). Получатель извлекает список через getStringArrayListExtra("products"). Ключ отправителя и получателя должен совпадать.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'В работе 9_1/9_2 при выборе RadioButton цена топлива должна:',o:['Автоматически определяться по выбранному виду топлива','Вводиться пользователем каждый раз вручную','Храниться в AndroidManifest.xml','Рассчитываться по имени Activity'],a:0,e:'Слушатель RadioGroup/RadioButton вызывает метод fuel_price(). По id выбранной кнопки выбирается соответствующая фиксированная цена и отображается в поле цены. Это предотвращает ручной ввод неверной цены.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Какой интерфейс-слушатель преподаватель использует в работе 10 для реакции на выбор строки ListView?',o:['AdapterView.OnItemClickListener','View.OnDragListener','TextWatcher','OnCompletionListener'],a:0,e:'AdapterView.OnItemClickListener обрабатывает нажатие на строку ListView. В метод onItemClick передаются parent, view, position и id. По position можно определить выбранную страну и показать соответствующий флаг.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что обязательно сделать после реализации OnItemClickListener для ListView?',o:['Связать слушатель с конкретным ListView через setOnItemClickListener()','Вызвать startService()','Добавить второй AndroidManifest.xml','Переименовать проект'],a:0,e:'Одного implements и метода onItemClick недостаточно. Нужно подключить слушатель к тому списку, за которым он должен наблюдать: listView.setOnItemClickListener(this) или передать отдельный обработчик.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Для чего в работе 11 преподаватель использует AlertDialog.Builder?',o:['Чтобы показать диалог с сообщением и кнопками подтверждения, отмены или исправления','Чтобы автоматически создать таблицу SQLite','Чтобы запустить фоновый поток','Чтобы заменить Adapter'],a:0,e:'AlertDialog.Builder собирает диалог: setTitle(), setMessage(), setPositiveButton(), setNegativeButton(), setNeutralButton(), затем create()/show(). В задании диалог помогает подтвердить добавление объекта Passenger или отменить/исправить введённые данные.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Какова обычная роль положительной, отрицательной и нейтральной кнопок AlertDialog в учебном примере?',o:['Подтвердить действие; отказаться/отменить; выполнить нейтральное действие или просто закрыть диалог','Свернуть приложение; перезапустить телефон; открыть Gradle','Создать три новые Activity','Добавить, обновить и удалить XML-файл'],a:0,e:'В работе 11 положительная кнопка подтверждает добавление пассажира, отрицательная отменяет/очищает ввод, нейтральная оставляет возможность исправить сведения. Конкретное поведение определяет программист в обработчиках кнопок.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Какой способ хранения отчёта во внутренней памяти преподаватель показывает в работе 11_3?',o:['openFileOutput() с FileOutputStream','RecyclerView.Adapter','WebView.loadUrl()','getSharedPreferences() для большого файла'],a:0,e:'Для внутреннего файла используют openFileOutput("report.txt", MODE_PRIVATE), записывают байты через FileOutputStream и закрывают поток. Ошибки файловых операций обрабатывают try-catch; пустое имя файла нужно проверить до записи.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Когда вызывается SQLiteOpenHelper.onCreate(SQLiteDatabase db)?',o:['Когда база данных создаётся впервые при открытии через helper','Каждый раз при открытии любого экрана','При каждом нажатии кнопки удаления','Только при закрытии приложения'],a:0,e:'onCreate создаёт таблицы, когда файл базы создаётся впервые. В учебной работе SQL CREATE TABLE помещается туда. При смене версии существующей БД вызывается onUpgrade().' },
-{cat:'practical',topic:'Практические работы 9–12',q:'Что делает SQLiteOpenHelper.getWritableDatabase()?',o:['Открывает базу для чтения и записи, а если её нет — создаёт её и вызывает нужный callback','Удаляет все таблицы','Преобразует JSON в XML','Создаёт новый экран'],a:0,e:'В учебной схеме создают HelperDB, вызывают getWritableDatabase(), получают SQLiteDatabase. При первом создании базы Android вызывает onCreate(); при необходимости обновления схемы — onUpgrade().' },
-{cat:'practical',topic:'Практические работы 9–12',q:'Что помещают в ContentValues перед вызовом db.insert()?',o:['Пары «имя столбца — значение» для новой строки','Все элементы интерфейса','Список Activity','Содержимое AndroidManifest.xml'],a:0,e:'Создают ContentValues cv и записывают поля: cv.put("name", value); cv.put("email", email); затем db.insert(TABLE_NAME, null, cv). Ключ должен совпасть с названием столбца.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что возвращает SQLiteDatabase.insert()?',o:['ID вставленной строки или -1 при ошибке','Всегда boolean true','Объект Activity','Список всех записей'],a:0,e:'Метод insert() возвращает long: идентификатор новой строки либо -1, если вставка не удалась. Это можно использовать для проверки успешной регистрации или добавления объекта.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что нужно проверить, если нельзя допускать повторную регистрацию пользователя?',o:['Есть ли уже такой логин или уникальная комбинация данных в SQLite до вставки','Совпадает ли цвет кнопки с темой','Открыт ли RecyclerView','Есть ли файл Gradle в папке Downloads'],a:0,e:'В работе 12_1 сначала проверяется существование записи по логину/паролю, затем выполняется регистрация или отказ. В реальном приложении уникальность логина лучше дополнительно закрепить ограничением UNIQUE в самой таблице.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что возвращает Cursor после выполнения запроса SQLite?',o:['Результат запроса в виде строк и столбцов, по которому можно перемещаться','Готовый XML-макет','Новый Intent','Файл APK'],a:0,e:'Cursor — указатель на результат запроса. moveToFirst() переводит его на первую строку, moveToNext() — на следующую; getString()/getInt() читают значения столбцов. После работы cursor.close().' },
-{cat:'practical',topic:'Практические работы 9–12',q:'В работе 12_2 зачем преподаватель заменяет свободный EditText для типа жилья на Spinner?',o:['Чтобы пользователь выбирал только допустимые заранее варианты и не вводил разные написания одного значения','Чтобы пользователь мог вводить длинные описания','Чтобы автоматически сохранить запись в JSON','Чтобы заменить базу данных'],a:0,e:'Spinner подходит для ограниченного набора значений: «квартира», «дом», «комната». Это уменьшает опечатки и упрощает поиск/фильтрацию. Для выбора числа в пределах диапазона преподаватель предлагает SeekBar.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Почему собственный ApartAdapter получает ArrayList<Apart>, а не ArrayList<String>?',o:['Чтобы получать поля объекта Apart отдельно и строить карточку с несколькими элементами','Чтобы можно было хранить только один символ','Чтобы убрать необходимость в SQLite','Потому что Adapter не принимает строки'],a:0,e:'Apart — модель одной записи с типом жилья, ценой, этажом и другими полями. ApartAdapter может взять каждое поле и показать его в отдельном TextView/элементе строки через собственный item_apart.xml.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Что делает кастомный Adapter в работе 12_2?',o:['Связывает каждый объект Apart с пользовательским макетом одной карточки item_apart.xml','Создаёт таблицу базы при старте','Показывает веб-страницу','Заменяет класс Activity'],a:0,e:'Сначала создают item_apart.xml с элементами одной строки, затем ApartAdapter extends ArrayAdapter<Apart> и в getView() заполняет View данными объекта. MainActivity/AllView задаёт Adapter для ListView.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Как устроен простой сценарий удаления записи в работе 12_3?',o:['Пользователь выбирает карточку, затем подтверждает удаление в диалоге','Пользователь меняет тему приложения','Сервис удаляет все записи каждую минуту','Adapter сам удаляет базу данных при прокрутке'],a:0,e:'В DeleteRecord список показывает карточки. После выбора нужного объекта программа просит подтвердить намерение удалить его через AlertDialog, затем выполняет db.delete() для конкретного ID.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Как безопасно обновить конкретное жильё в SQLite?',o:['Выполнить update() с ContentValues и WHERE по уникальному ID записи','Выполнить update() без WHERE','Удалить всю базу и пересоздать без данных','Изменить только текст в TextView'],a:0,e:'Обновление должно затрагивать выбранную запись: db.update(TABLE_NAME, values, "id=?", new String[]{String.valueOf(id)}). Без WHERE обновятся все строки таблицы.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Как преподаватель предлагает реализовать поиск в работе 12_3?',o:['Сформировать SQL-запрос с динамическим WHERE по заполненным критериям и показать результат через готовый ApartAdapter','Перебирать все файлы проекта вручную','Искать текст только в TextView','Использовать onCreate() как поисковый запрос'],a:0,e:'В примере пользователь может выбрать тип жилья, максимальную цену и наличие коммунальных платежей. Search.java формирует WHERE с подходящими условиями и передаёт найденные записи в ApartAdapter.'},
-{cat:'practical',topic:'Практические работы 9–12',q:'Какой правильный смысл у onUpgrade() в HelperDB?',o:['Обновить схему существующей БД при изменении версии','Вывести сообщение Toast','Сохранить текущий экран','Добавить строку в RecyclerView'],a:0,e:'onUpgrade(db, oldVersion, newVersion) используют при переходе к новой версии схемы. В учебной работе для простоты таблицу могут удалить и создать заново, но так теряются данные; при реальном обновлении нужна миграция.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Для чего предназначен ContentProvider?',o:['Чтобы предоставить структурированные данные другим компонентам или приложениям через единый интерфейс','Чтобы рисовать XML-кнопки','Чтобы собирать APK','Чтобы заменить любой Java-класс модели'],a:0,e:'ContentProvider инкапсулирует данные и отдаёт их через ContentResolver. Он особенно нужен для обмена данными между приложениями. Если данные используются только внутри одного приложения, обычно достаточно SQLite напрямую.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Какой объект клиент использует для обращения к ContentProvider?',o:['ContentResolver','LayoutInflater','NotificationManager','SQLiteOpenHelper напрямую'],a:0,e:'Клиент вызывает методы ContentResolver: query(), insert(), update(), delete(). Resolver по authority из content URI находит зарегистрированный provider и перенаправляет запрос.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Что означает URI content://com.example.plants.provider/plants/5?',o:['Схема content://, authority провайдера, путь к набору plants и ID записи 5','URL веб-сайта и номер порта','Путь к XML-файлу интерфейса','Название Gradle-модуля и версия SDK'],a:0,e:'Content URI состоит из схемы content://, authority — уникального имени provider, пути к таблице/набору данных и необязательного ID конкретной строки.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Какой метод ContentProvider обычно возвращает Cursor с найденными строками?',o:['query()','onStart()','setContentView()','execute()'],a:0,e:'query(uri, projection, selection, selectionArgs, sortOrder) выбирает данные и обычно возвращает Cursor. insert() добавляет, update() изменяет, delete() удаляет, getType() сообщает MIME-тип.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Чем JSONObject отличается от JSONArray?',o:['JSONObject хранит пары ключ–значение, JSONArray — упорядоченную последовательность элементов','JSONObject хранит только числа, JSONArray — только строки','JSONObject — Activity, JSONArray — Service','Разницы нет'],a:0,e:'Пример объекта: {"name":"Фикус","days":7}. Пример массива: [{"name":"Фикус"},{"name":"Кактус"}]. Для списка растений обычно внешний контейнер — JSONArray, каждый элемент — JSONObject.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Какой класс Java Android удобен для разбора списка объектов JSON?',o:['JSONArray','ArrayAdapter','CursorAdapter','IntentFilter'],a:0,e:'Создаём JSONArray из текста JSON, затем в цикле получаем JSONObject через getJSONObject(i). Поля извлекаются по ключам: getString("name"), getInt("days"), getLong("lastWatered").'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Откуда приложение может прочитать заранее включённый файл plants.json, который лежит в папке assets?',o:['Через getAssets().open("plants.json") и InputStream','Через findViewById(R.id.plants)','Через onUpgrade()','Через RecyclerView.Adapter'],a:0,e:'Папка assets используется для файлов, которые поставляются вместе с приложением. getAssets().open() возвращает InputStream; его читают, собирают строку и передают в JSONArray/JSONObject.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Как лучше избежать повторной загрузки исходного JSON при каждом запуске?',o:['Импортировать его в SQLite только при первом запуске/если таблица ещё пуста','Каждый раз очищать SQLite и импортировать всё заново','Загружать JSON только из WebView','Сохранять JSON в AndroidManifest.xml'],a:0,e:'JSON — стартовый набор данных. После первого импорта база становится основным локальным хранилищем. При следующем запуске читают SQLite, иначе появятся дубликаты или потеряются изменения пользователя.'},
-{cat:'providers',topic:'ContentProvider и JSON',q:'Какой подход подходит для резервного экспорта растений в JSON?',o:['Прочитать строки из SQLite, создать JSONArray/JSONObject и записать результат в файл','Сделать скриншот RecyclerView','Переименовать AndroidManifest.xml','Сериализовать только текущую кнопку'],a:0,e:'Получаем записи из SQLite через Cursor, для каждой создаём JSONObject с полями растения, складываем объекты в JSONArray, затем записываем jsonArray.toString() в файл через FileOutputStream/OutputStreamWriter.'},
-{cat:'practical',topic:'Меню и навигация',q:'В какой папке Android-проекта обычно создают XML-файл меню?',o:['res/menu','res/layout','res/drawable','assets/menu'],a:0,e:'Ресурсы меню размещают в res/menu, например res/menu/main_menu.xml. Разметки экранов находятся в res/layout, изображения — обычно в res/drawable.'},
-{cat:'practical',topic:'Меню и навигация',q:'Для чего Activity переопределяет onCreateOptionsMenu(Menu menu)?',o:['Чтобы создать/заполнить меню, обычно через MenuInflater.inflate()','Чтобы обработать нажатие на кнопку в RecyclerView','Чтобы создать таблицу SQLite','Чтобы сохранить состояние Activity'],a:0,e:'onCreateOptionsMenu() создаёт меню возможностей. Обычно внутри вызывают getMenuInflater().inflate(R.menu.main_menu, menu), чтобы наполнить объект Menu ресурсом XML.'},
-{cat:'practical',topic:'Меню и навигация',q:'Какой метод обрабатывает выбор конкретного пункта Options Menu?',o:['onOptionsItemSelected(MenuItem item)','onCreate(Bundle state)','onViewCreated(View view, Bundle state)','onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)'],a:0,e:'onOptionsItemSelected(MenuItem item) получает выбранный пункт. По item.getItemId() сравнивают ID в switch/if и выполняют нужное действие.'},
-{cat:'practical',topic:'Меню и навигация',q:'Что обычно делает finish() при нажатии «Назад» из второй Activity?',o:['Завершает текущую Activity и возвращает к предыдущей в back stack','Создаёт новый экземпляр главной Activity','Удаляет всё приложение','Очищает SQLite'],a:0,e:'finish() завершает текущий экземпляр Activity. Если под ним есть предыдущая Activity в back stack, система показывает её. startActivity(new Intent(...)) запускает новый компонент, а не обязательно возвращает к старому экземпляру.'},
-{cat:'practical',topic:'Меню и навигация',q:'Что означает intent-filter с action MAIN и category LAUNCHER у Activity?',o:['Эта Activity является точкой запуска приложения из меню приложений','Эта Activity автоматически открывает SQLite','Эта Activity становится ContentProvider','Эта Activity работает только в фоновом потоке'],a:0,e:'ACTION_MAIN вместе с CATEGORY_LAUNCHER обозначает Activity, которую система предлагает запускать как входную точку приложения из лаунчера.'},
-{cat:'practical',topic:'Меню и навигация',q:'Как правильно определить, какой пункт меню выбрал пользователь?',o:['Сравнить item.getItemId() с R.id идентификаторами пунктов меню','Проверить текст всех TextView на экране','Вызвать findViewById() для каждого файла XML','Посмотреть имя APK'],a:0,e:'Каждому пункту меню в XML задают android:id. В onOptionsItemSelected() получают item.getItemId() и сравнивают с R.id.help, R.id.about и другими ID.'}
-];
-
-bank.push(
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Какой из перечисленных классов Android предоставляет доступ к системным контактам?',o:['ContactsContract','SQLiteOpenHelper','FileOutputStream','ArrayAdapter'],a:0,e:'В лекции 5 контакты читаются через встроенный провайдер ContactsContract. В том же списке названы CalendarContract, MediaStore, CallLog, Settings и другие системные провайдеры.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Какой URI преподаватель использует для запроса списка контактов?',o:['ContactsContract.Contacts.CONTENT_URI','R.layout.activity_main','Intent.ACTION_SEND','Uri.parse("file://data.json")'],a:0,e:'Для запроса контактов используется ContactsContract.Contacts.CONTENT_URI. Клиент получает ContentResolver через getContentResolver(), затем вызывает query().'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Что возвращает query() при чтении контактов?',o:['Cursor с результатами запроса','Готовый ListView','Объект Activity','Файл APK'],a:0,e:'query() возвращает Cursor. moveToNext() переводит курсор на следующую запись, getString() считывает значение столбца. После обработки Cursor нужно закрыть.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Какое разрешение требуется для чтения контактов?',o:['Manifest.permission.READ_CONTACTS','Manifest.permission.INTERNET','Manifest.permission.CAMERA','Manifest.permission.ACCESS_WIFI_STATE'],a:0,e:'В AndroidManifest.xml указывается android.permission.READ_CONTACTS. Начиная с Android 6.0 / API 23 дополнительно нужно запросить runtime-разрешение у пользователя.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Что нужно сделать на Android API 23 и новее, даже если READ_CONTACTS уже указан в Manifest?',o:['Проверить и при необходимости запросить разрешение во время работы приложения','Пересобрать APK три раза','Создать новый SQLiteOpenHelper','Открыть WebView'],a:0,e:'Лекция отдельно подчёркивает модель runtime permissions: проверка через ContextCompat.checkSelfPermission(), запрос через ActivityCompat.requestPermissions(), затем обработка ответа пользователя.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'В каком callback обрабатывают ответ пользователя на запрос READ_CONTACTS?',o:['onRequestPermissionsResult()','onCreateOptionsMenu()','onUpgrade()','onPostExecute()'],a:0,e:'Activity переопределяет onRequestPermissionsResult(). Разрешение выдано, если соответствующий элемент grantResults равен PackageManager.PERMISSION_GRANTED.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Какую дополнительную последовательность показывает лекция для создания контакта?',o:['Вставить запись в RawContacts, получить её ID, затем добавить данные в Data','Создать новую Activity и сохранить в Intent','Сначала удалить все контакты, затем создать SQLite','Записать имя контакта в AndroidManifest.xml'],a:0,e:'Контакт связан с несколькими таблицами. В учебной схеме сначала выполняется insert() в RawContacts, из URI получается ID, затем через ContentValues и insert() добавляются данные в Data.'},
-{cat:'providers',topic:'Лекция 5 — системные провайдеры',q:'Для чего при добавлении контакта применяется ContentValues?',o:['Для передачи набора пар «имя поля — значение» в операцию insert()','Для создания разметки экрана','Для запуска фонового потока','Для преобразования Java-класса в JSON'],a:0,e:'ContentValues — контейнер ключей и значений. Его передают в ContentResolver.insert(). insert() возвращает URI добавленной записи, из которого можно получить ID.'},
-
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Для чего в проекте создают FriendsContract?',o:['Чтобы централизованно хранить имена таблиц, колонок, authority, URI и MIME-типы','Чтобы рисовать список друзей','Чтобы создавать уведомления','Чтобы хранить только пароль пользователя'],a:0,e:'Contract Class — единый справочник констант. Он уменьшает количество строк, написанных вручную, и помогает избежать несовпадений в URI, названиях таблиц и столбцов.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Как называется параметр, который задаёт уникальное имя ContentProvider в системе Android?',o:['authority','projection','selectionArgs','sortOrder'],a:0,e:'Authority — уникальный идентификатор провайдера. Он входит в content URI и должен совпадать с android:authorities в AndroidManifest.xml.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Чем отличаются URI content://authority/friends и content://authority/friends/5?',o:['Первый указывает на набор друзей, второй — на запись с ID 5','Первый указывает на одну запись, второй — на весь APK','Первый предназначен для JSON, второй — для SQLite','Ничем не отличаются'],a:0,e:'Путь friends обозначает всю таблицу, а friends/5 — конкретную запись. В лекции эти варианты различаются через UriMatcher.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Что означает шаблон friends/# в UriMatcher?',o:['Путь friends и затем числовой ID записи','Любая строка из букв','Имя базы данных','Путь к папке res/layout'],a:0,e:'Символ # в UriMatcher обозначает числовой сегмент. Он позволяет распознать URI конкретной записи, например friends/8.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Для чего в лекции AppDatabase реализован как Singleton?',o:['Чтобы получать один общий экземпляр помощника базы данных через getInstance()','Чтобы каждая кнопка создавала новую SQLite-базу','Чтобы заменить ContentResolver','Чтобы сохранять JSON в assets'],a:0,e:'У класса приватный конструктор и метод getInstance(Context). Он создаёт экземпляр при первом обращении, а затем возвращает уже существующий.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Когда SQLiteOpenHelper вызывает onCreate() в примере friends.db?',o:['При первом создании файла базы данных','При каждом нажатии любой кнопки','При каждом вызове getType()','Только при закрытии приложения'],a:0,e:'onCreate() вызывается при первом создании базы. В примере там создаётся таблица friends и добавляются начальные записи Tom и Bob.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Для чего предназначен onUpgrade() в AppDatabase?',o:['Для миграции структуры БД при увеличении DATABASE_VERSION','Для обновления TextView','Для чтения одного контакта','Для добавления пункта Options Menu'],a:0,e:'Когда версия базы увеличивается, onUpgrade() получает старую и новую версии и должен изменить структуру без случайной потери нужных данных.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Какой класс должен наследовать пользовательский провайдер?',o:['ContentProvider','SQLiteOpenHelper','ArrayAdapter','AppCompatActivity'],a:0,e:'AppProvider extends ContentProvider. Он принимает запросы через URI и реализует onCreate(), query(), insert(), update(), delete() и getType().'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Для чего нужен метод getType() у ContentProvider?',o:['Чтобы вернуть MIME-тип набора записей или одной записи','Чтобы получить строку из EditText','Чтобы создать таблицу SQLite','Чтобы открыть новую Activity'],a:0,e:'В примере UriMatcher определяет тип URI, после чего getType() возвращает CONTENT_TYPE для списка или CONTENT_ITEM_TYPE для одной записи.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Что означает параметр projection в методе query()?',o:['Список столбцов, которые нужно получить','Условие сортировки','ID приложения','Список разрешений пользователя'],a:0,e:'query(uri, projection, selection, selectionArgs, sortOrder): projection определяет столбцы; selection — условие WHERE; selectionArgs — значения параметров; sortOrder — сортировку.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Почему insert() в примере AppProvider разрешён только по URI всей таблицы FRIENDS?',o:['Потому что ID новой записи ещё не известен, он создаётся при вставке','Потому что Cursor не поддерживает числа','Потому что отдельная запись не может иметь имя','Потому что URI не может содержать символы'],a:0,e:'Новый ID выдаёт SQLite после вставки. Поэтому insert() принимает общий URI таблицы, а затем возвращает URI с ID новой строки.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Что должен сделать update() или delete(), если пришёл URI вида friends/8?',o:['Добавить ограничение по _id = 8, чтобы затронуть только эту запись','Игнорировать ID и обработать все строки','Пересоздать всю базу','Вызвать onCreateOptionsMenu()'],a:0,e:'Для URI с FRIENDS_ID извлекают ID и дополняют selection условием по _id. Методы возвращают количество изменённых или удалённых строк.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Какие атрибуты элемента provider в Manifest указывают класс и authority?',o:['android:name и android:authorities','android:id и android:text','android:width и android:height','android:label и android:icon'],a:0,e:'android:name указывает класс AppProvider, android:authorities — уникальное имя провайдера. Тег provider размещают внутри application.'},
-{cat:'providers',topic:'Лекция 6 — собственный ContentProvider',q:'Через какой объект MainActivity вызывает методы собственного AppProvider?',o:['ContentResolver, полученный через getContentResolver()','Прямой вызов new AppProvider()','LayoutInflater','NotificationManager'],a:0,e:'Клиент использует ContentResolver. Он вызывает query(), insert(), update() и delete(), а Android направляет запрос зарегистрированному provider по authority из URI.'},
-
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Какую библиотеку преподаватель использует в лекции 7 для работы с JSON?',o:['Gson','Retrofit','RecyclerView','SQLiteOpenHelper'],a:0,e:'В лекции подключается com.google.code.gson:gson:2.15.0. Gson преобразует Java-объекты и коллекции в JSON и обратно.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'В какой файл и секцию добавляют зависимость Gson?',o:['В app/build.gradle, в секцию dependencies','В AndroidManifest.xml, внутрь activity','В activity_main.xml, внутрь ListView','В strings.xml, внутрь resources'],a:0,e:'Добавляют implementation com.google.code.gson:gson:2.15.0 в dependencies модуля app, затем выполняют Sync Now. Android Studio может предложить запись через libs.versions.toml.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Зачем в примере Gson создан класс-обёртка DataItems?',o:['Чтобы хранить список users внутри JSON-объекта с ключом users','Чтобы заменить модель User','Чтобы создать ListView','Чтобы избежать использования Gradle'],a:0,e:'Без DataItems корнем JSON был бы массив. С обёрткой получается объект вида {"users":[...]}, который удобно расширять дополнительными полями.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Как называется внутренний файл, который JSONHelper использует для хранения пользователей?',o:['data.json','AndroidManifest.xml','activity_main.xml','friends.db'],a:0,e:'В JSONHelper задано FILE_NAME = "data.json". Файл размещается во внутреннем хранилище приложения.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Какой режим используется при открытии файла data.json на запись в примере?',o:['Context.MODE_PRIVATE','MODE_APPEND','MODE_WORLD_READABLE','MODE_MULTI_PROCESS'],a:0,e:'context.openFileOutput(FILE_NAME, Context.MODE_PRIVATE) открывает внутренний файл в приватном режиме. В лекции запись выполняется через FileOutputStream.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Чем полезен try-with-resources при записи JSON?',o:['Поток закрывается автоматически после завершения блока','Он автоматически создаёт JSON-модель','Он заменяет обработчик ошибок','Он обновляет ListView'],a:0,e:'Конструкция try (FileOutputStream out = ...) автоматически закрывает поток даже при ошибке. Исключения дополнительно ловят и записывают в Logcat.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Как в JSONHelper читают ранее сохранённый data.json?',o:['Через openFileInput(), InputStreamReader и Gson.fromJson()','Через findViewById() и setText()','Через getContentResolver().insert()','Через onCreateOptionsMenu()'],a:0,e:'Файл открывают через context.openFileInput(FILE_NAME), байты оборачивают в InputStreamReader, затем Gson.fromJson() восстанавливает объект DataItems, из которого берут List<User>.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Какой тип коллекции MainActivity использует для объектов пользователей?',o:['List<User>','Cursor<User>','Intent<User>','JSONArray<User>'],a:0,e:'Данные хранятся в List<User>. ArrayAdapter<User> связывает список с ListView.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Что нужно сделать после users.add(user), чтобы ListView отобразил новую запись?',o:['Вызвать adapter.notifyDataSetChanged()','Вызвать onUpgrade()','Пересоздать AndroidManifest.xml','Отключить ListView'],a:0,e:'После изменения коллекции нужно уведомить адаптер методом notifyDataSetChanged(), чтобы список перерисовал данные.'},
-{cat:'providers',topic:'Лекция 7 — Gson и JSONHelper',q:'Как обработать ситуацию, когда возраст введён не числом?',o:['Перехватить NumberFormatException при Integer.parseInt() и показать Toast','Вызвать ContentResolver.delete()','Сохранить ошибочную строку как ID','Перезапустить Gradle'],a:0,e:'В лекции возраст преобразуют через Integer.parseInt() внутри try-catch. При NumberFormatException показывают Toast и прекращают добавление пользователя.'}
-
-);
-let questions=bank.slice(), index=0, answers={};
-const $=id=>document.getElementById(id);
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function stats(){const vals=Object.values(answers);$('answered').textContent=vals.length;$('score').textContent=vals.filter(x=>x.correct).length;$('bar').style.width=(questions.length?vals.length/questions.length*100:0)+'%';}
-function render(){
- if(!questions.length){$('question').textContent='В этой теме пока нет вопросов.';$('answers').innerHTML='';return}
- const q=questions[index], saved=answers[index];
- $('counter').textContent='Вопрос '+(index+1)+' / '+questions.length;
- $('topic').textContent=q.topic;
- $('question').textContent=q.q;
- $('answers').innerHTML='';
- q.o.forEach((v,i)=>{
-  const b=document.createElement('button');b.className='answer';b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.querySelector('span:last-child').textContent=v;b.dataset.i=i;
-  if(saved){b.disabled=true;if(i===q.a)b.classList.add('correct');if(i===saved.choice && !saved.correct)b.classList.add('incorrect')}
-  else b.addEventListener('click',()=>choose(i));
-  $('answers').appendChild(b);
- });
- const f=$('feedback');
- if(saved){f.className=saved.correct?'good':'bad';f.style.display='block';f.innerHTML='<strong>'+(saved.correct?'Верно!':'Не совсем. Правильный ответ: '+q.o[q.a])+'</strong><span></span>';f.querySelector('span').textContent=q.e}
- else {f.style.display='none';f.className=''}
- $('prev').disabled=index===0;$('next').textContent=index===questions.length-1?'Завершить →':'Следующий вопрос →';
- stats();
-}
-function choose(choice){const q=questions[index];answers[index]={choice,correct:choice===q.a};render()}
-$('prev').onclick=()=>{if(index>0){index--;render()}};
-$('next').onclick=()=>{if(index<questions.length-1){index++;render()}else showResult()};
-function showResult(){const vals=Object.values(answers),correct=vals.filter(x=>x.correct).length,done=vals.length,percent=done?Math.round(correct/done*100):0;$('result').style.display='block';$('resultText').textContent='Отвечено '+done+' из '+questions.length+'. Правильных ответов: '+correct+'. Точность: '+percent+'%. '+(done<questions.length?'Неотвеченные вопросы остались — продолжи тест.':percent>=85?'Отличный результат. Теперь закрепи практику кодом.':percent>=60?'Неплохо, но нужно разобрать ошибки и повторить темы.':'Это стартовая диагностика. Повтори объяснения и пройди тест ещё раз.');$('result').scrollIntoView({behavior:'smooth'})}
-$('finish').onclick=showResult;
-$('backToTest').onclick=()=>{$('result').style.display='none';$('question').scrollIntoView({behavior:'smooth'})};
-$('reset').onclick=()=>{answers={};index=0;$('result').style.display='none';render()};
-$('shuffle').onclick=()=>{questions=shuffle(questions.slice());answers={};index=0;$('result').style.display='none';render()};
-$('category').onchange=()=>{
- const c=$('category').value;questions=bank.filter(q=>c==='all'||q.cat===c);answers={};index=0;$('result').style.display='none';render();
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const bank = window.ANDROID_QUESTION_BANK || [];
+const guide = window.ANDROID_GUIDE || {lessons:[],practices:[],extras:[],glossary:[],project:null};
+const categories = {
+ core:"Android и компоненты", lifecycle:"Activity, Intent и Fragment", ui:"XML и интерфейс",
+ lists:"Списки и адаптеры", threads:"Потоки и AsyncTask", data:"JSON, файлы и SQLite",
+ system:"Service и системные компоненты", web:"WebView и сеть", build:"Gradle и сборка",
+ practical:"Практические работы и меню", providers:"ContentProvider и JSON"
 };
-render();
+const historyKey = "androidJavaStudyHistoryV2";
+let selectedEntry = null;
+let visibleEntries = [];
+let currentTest = null;
+
+function safeReadHistory(){
+ try { const value = JSON.parse(localStorage.getItem(historyKey) || "[]"); return Array.isArray(value) ? value : []; }
+ catch(e){ return []; }
+}
+function safeWriteHistory(items){
+ try { localStorage.setItem(historyKey, JSON.stringify(items.slice(-30))); }
+ catch(e){ console.warn("Не удалось сохранить историю", e); }
+}
+function switchPage(name){
+ document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + name));
+ document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.page === name)));
+ if(name === "progress") renderProgress();
+ if(name === "guide") $("guideSearch").focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:"auto"});
+}
+document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => switchPage(b.dataset.page)));
+document.querySelectorAll("[data-open-page]").forEach(b => b.addEventListener("click", () => switchPage(b.dataset.openPage)));
+
+function makeGlossaryEntry(){
+ return {id:"glossary",title:"Словарь терминов",group:"Словарь",kind:"glossary",glossary:guide.glossary || []};
+}
+const projectEntry = guide.project ? {...guide.project,id:"plantcare",kind:"project"} : null;
+function getAllEntries(){
+ const list = [];
+ (guide.lessons || []).forEach(x => list.push({...x,kind:"lesson"}));
+ (guide.practices || []).forEach(x => list.push({...x,kind:"practice"}));
+ (guide.extras || []).forEach(x => list.push({...x,kind:"extra"}));
+ (guide.examTopics || []).forEach(x => list.push({...x,kind:"examTopic"}));
+ if(projectEntry) list.push(projectEntry);
+ list.push(makeGlossaryEntry());
+ return list;
+}
+const allEntries = getAllEntries();
+function entryTypeLabel(e){
+ return ({lesson:"Основная лекция",practice:"Практическая работа",extra:"Дополнительная лекция Moodle",examTopic:"Дополнительная тема к экзамену",project:"Экзаменационный проект",glossary:"Словарь"})[e.kind] || "Материал";
+}
+function entrySearchText(e){
+ return JSON.stringify(e).toLowerCase();
+}
+function filterEntries(){
+ const type = $("guideFilter").value;
+ const q = $("guideSearch").value.trim().toLowerCase();
+ visibleEntries = allEntries.filter(e => {
+   const typeOk = type === "all" ||
+     (type === "lessons" && e.kind === "lesson") ||
+     (type === "practices" && e.kind === "practice") ||
+     (type === "extras" && e.kind === "extra") ||
+     (type === "examTopics" && e.kind === "examTopic") ||
+     (type === "project" && e.kind === "project") ||
+     (type === "glossary" && e.kind === "glossary");
+   const qOk = !q || entrySearchText(e).includes(q);
+   return typeOk && qOk;
+ });
+ renderNav();
+ if(!visibleEntries.some(e => e.id === (selectedEntry && selectedEntry.id))){
+   selectedEntry = visibleEntries[0] || null;
+ }
+ if(selectedEntry) renderEntry(selectedEntry);
+ else $("guideContent").innerHTML = '<div class="empty-state">Ничего не найдено. Измени поисковую фразу или фильтр.</div>';
+}
+function renderNav(){
+ const root = $("lessonNav");
+ root.innerHTML = "";
+ const groups = new Map();
+ visibleEntries.forEach(e => {
+   const group = e.group || (e.kind === "practice" ? "Практические работы" : "Дополнительные материалы");
+   if(!groups.has(group)) groups.set(group, []);
+   groups.get(group).push(e);
+ });
+ groups.forEach((items, group) => {
+   const section = document.createElement("div");
+   section.className = "nav-group";
+   const title = document.createElement("div");
+   title.className = "nav-group-title";
+   title.textContent = group;
+   section.appendChild(title);
+   items.forEach(item => {
+     const button = document.createElement("button");
+     button.className = "lesson-link";
+     button.textContent = item.title;
+     button.setAttribute("aria-current", String(!!selectedEntry && selectedEntry.id === item.id ? "page" : "false"));
+     button.addEventListener("click", () => {
+       selectedEntry = item;
+       renderNav();
+       renderEntry(item);
+       if(window.matchMedia("(max-width:720px)").matches) $("guideContent").scrollIntoView({behavior:"smooth",block:"start"});
+     });
+     section.appendChild(button);
+   });
+   root.appendChild(section);
+ });
+}
+function makeSection(parent, title, content){
+ const section = document.createElement("section");
+ section.className = "content-section";
+ const h = document.createElement("h3"); h.textContent = title;
+ section.appendChild(h);
+ if(typeof content === "string"){
+   const p = document.createElement("p"); p.textContent = content; section.appendChild(p);
+ } else if(Array.isArray(content)){
+   const list = document.createElement("ol");
+   content.forEach(text => { const li=document.createElement("li"); li.textContent=text; list.appendChild(li); });
+   section.appendChild(list);
+ }
+ parent.appendChild(section);
+ return section;
+}
+function makeCode(parent, code, label){
+ if(!code) return;
+ const codeText = Array.isArray(code) ? code.join("\n") : String(code);
+ const wrapper = document.createElement("div"); wrapper.className = "code-card detail-only";
+ const head = document.createElement("div"); head.className = "code-head";
+ const name = document.createElement("span"); name.textContent = label || "Пример кода";
+ const copy = document.createElement("button"); copy.className = "copy-button"; copy.type = "button"; copy.textContent = "Копировать";
+ const pre = document.createElement("pre"); const codeEl = document.createElement("code"); codeEl.textContent = codeText; pre.appendChild(codeEl);
+ copy.addEventListener("click", async () => {
+   try {
+     await navigator.clipboard.writeText(codeText);
+     copy.textContent = "Скопировано";
+     setTimeout(() => copy.textContent = "Копировать", 1400);
+   } catch(e) {
+     const range = document.createRange(); range.selectNodeContents(codeEl);
+     const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+     copy.textContent = "Выделено — Ctrl+C";
+   }
+ });
+ head.append(name, copy); wrapper.append(head, pre); parent.appendChild(wrapper);
+}
+function makeBulletList(parent, items, ordered){
+ if(!items || !items.length) return;
+ const list = document.createElement(ordered ? "ol" : "ul");
+ items.forEach(x => { const li=document.createElement("li"); li.textContent=x; list.appendChild(li); });
+ parent.appendChild(list);
+}
+function renderGenericEntry(e){
+ document.body.classList.remove("show-details");
+ const root = $("guideContent"); root.innerHTML = "";
+ const eyebrow = document.createElement("div"); eyebrow.className = "eyebrow";
+ const label = document.createElement("span"); label.className = "pill"; label.textContent = entryTypeLabel(e);
+ eyebrow.appendChild(label);
+ if(e.level){ const level=document.createElement("span"); level.textContent="Сложность: "+e.level; eyebrow.appendChild(level); }
+ root.appendChild(eyebrow);
+ const title = document.createElement("h2"); title.textContent=e.title; root.appendChild(title);
+ if(e.sourceNote){ const source=document.createElement("div"); source.className="note-box"; source.textContent=e.sourceNote; root.appendChild(source); }
+ const simple = document.createElement("div"); simple.className="simple-box";
+ const strong=document.createElement("strong"); strong.textContent="Простыми словами";
+ const p=document.createElement("p"); p.textContent=e.simple || e.goal || "";
+ simple.append(strong,p); root.appendChild(simple);
+ const reveal = document.createElement("button"); reveal.className="detail-reveal text-button";
+ reveal.type="button"; reveal.textContent="Показать подробный разбор и примеры кода";
+ reveal.addEventListener("click",()=>{document.body.classList.toggle("show-details");reveal.textContent=document.body.classList.contains("show-details")?"Скрыть подробный разбор":"Показать подробный разбор и примеры кода";});
+ root.appendChild(reveal);
+ if(e.goal) makeSection(root,"Цель работы",e.goal);
+ if(e.detail) makeSection(root,"Подробное объяснение",e.detail).classList.add("detail-only");
+ if(e.designer && e.designer.length){
+   const sec=makeSection(root,"Шаг 1. Собери интерфейс в Android Studio",[]);
+   const tip=document.createElement("div"); tip.className="note-box";
+   tip.textContent="В этой подготовке интерфейс создаём мышью: Design → Palette → перетаскивание элементов → Attributes → назначение id. Код ниже использует уже созданные элементы.";
+   sec.appendChild(tip); makeBulletList(sec,e.designer,true);
+ }
+ if(e.steps && e.steps.length) makeSection(root,"Шаг 2. Напиши логику на Java",e.steps);
+ if(e.workflow && e.workflow.length) makeSection(root,"План реализации по шагам",e.workflow);
+ if(e.explain && e.explain.length){
+   const sec=makeSection(root,"Как это устроено",[]); sec.classList.add("detail-only");
+   const cards=document.createElement("div");cards.className="card-grid";
+   e.explain.forEach((x,i)=>{const card=document.createElement("div");card.className="mini-card";const b=document.createElement("strong");b.textContent="Пояснение "+(i+1);const t=document.createElement("div");t.textContent=x;card.append(b,t);cards.appendChild(card);});
+   sec.appendChild(cards);
+ }
+ if(e.connections && e.connections.length) makeSection(root,"Как это связано с лекциями и другими практиками",e.connections).classList.add("detail-only");
+ if(e.code) makeCode(root,e.code,"Java / XML — учебный пример");
+ if(e.caution){const box=document.createElement("div");box.className="note-box";box.textContent=e.caution;root.appendChild(box);}
+ if(e.links && e.links.length){
+   const sec=makeSection(root,"Официальная документация",[]);
+   sec.classList.add("detail-only");
+   const list=document.createElement("ul");
+   e.links.forEach(item=>{
+     const li=document.createElement("li");const a=document.createElement("a");
+     a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.label;
+     li.appendChild(a);list.appendChild(li);
+   });
+   sec.appendChild(list);
+ }
+ if(e.mistakes && e.mistakes.length){
+   const sec=makeSection(root,"Частые ошибки",[]); sec.classList.add("detail-only");
+   const box=document.createElement("div");box.className="mistake-box";makeBulletList(box,e.mistakes,false);sec.appendChild(box);
+ }
+ if(e.exam || e.check){
+   const box=document.createElement("div");box.className="check-box";
+   const strong=document.createElement("strong");strong.textContent="Проверь себя";
+   const text=document.createElement("p");text.textContent=e.exam || e.check;
+   box.append(strong,text);root.appendChild(box);
+ }
+ if(e.project){
+   const box=document.createElement("div");box.className="note-box";box.textContent=e.project;root.appendChild(box);
+ }
+ const footer=document.createElement("div");footer.className="entry-footer";
+ const previous=document.createElement("button");previous.className="text-button";previous.textContent="← Предыдущая тема";
+ const next=document.createElement("button");next.className="text-button";next.textContent="Следующая тема →";
+ const idx=visibleEntries.findIndex(x=>x.id===e.id);
+ previous.disabled=idx<=0; next.disabled=idx<0||idx>=visibleEntries.length-1;
+ previous.addEventListener("click",()=>selectVisible(idx-1));
+ next.addEventListener("click",()=>selectVisible(idx+1));
+ footer.append(previous,next);root.appendChild(footer);
+ applySimpleMode();
+}
+function renderProject(e){
+ renderGenericEntry(e);
+}
+function renderGlossary(e){
+ const root=$("guideContent");root.innerHTML="";
+ const pill=document.createElement("div");pill.className="eyebrow";pill.innerHTML='<span class="pill">Словарь</span>';
+ root.appendChild(pill);
+ const title=document.createElement("h2");title.textContent=e.title;root.appendChild(title);
+ const intro=document.createElement("p");intro.textContent="Короткие определения основных слов курса. Открой нужное понятие, затем найди его в соответствующей лекции.";root.appendChild(intro);
+ const search=document.createElement("input");search.type="search";search.placeholder="Найти определение…";search.className="filter-select";search.setAttribute("aria-label","Поиск по словарю");root.appendChild(search);
+ const list=document.createElement("div");list.className="content-section";root.appendChild(list);
+ function draw(q){
+   list.innerHTML="";
+   (e.glossary || []).filter(pair => !q || (pair[0]+" "+pair[1]).toLowerCase().includes(q)).forEach(pair=>{
+     const card=document.createElement("div");card.className="mini-card";card.style.marginBottom="9px";
+     const b=document.createElement("strong");b.textContent=pair[0];const p=document.createElement("p");p.textContent=pair[1];p.style.margin="2px 0";
+     card.append(b,p);list.appendChild(card);
+   });
+ }
+ search.addEventListener("input",()=>draw(search.value.trim().toLowerCase()));
+ draw("");
+}
+function selectVisible(idx){
+ if(idx<0||idx>=visibleEntries.length)return;
+ selectedEntry=visibleEntries[idx];renderNav();renderEntry(selectedEntry);
+ $("guideContent").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderEntry(e){
+ if(!e)return;
+ if(e.kind==="glossary") renderGlossary(e);
+ else renderGenericEntry(e);
+}
+$("guideSearch").addEventListener("input",filterEntries);
+$("guideFilter").addEventListener("change",filterEntries);
+function applySimpleMode(){
+ document.body.classList.toggle("simple-mode",$("simpleMode").checked);
+}
+$("simpleMode").addEventListener("change",applySimpleMode);
+$("lessonCount").textContent=(guide.lessons || []).length;
+$("questionCount").textContent=bank.length;
+filterEntries();
+
+/* ------------------------- TEST ENGINE ------------------------- */
+function shuffle(array){
+ const a=array.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function keyFor(q){return q.cat+"|"+q.topic+"|"+q.q;}
+function startTest(overrideQuestions){
+ let pool;
+ if(Array.isArray(overrideQuestions)) pool=overrideQuestions.slice();
+ else {
+   const cat=$("testCategory").value;
+   pool=bank.filter(q=>cat==="all"||q.cat===cat);
+   const length=$("testLength").value;
+   if(length!=="all") pool=shuffle(pool).slice(0,Number(length));
+   if($("testOrder").value==="shuffle") pool=shuffle(pool);
+ }
+ currentTest={questions:pool,answers:{},index:0,saved:false,startedAt:new Date().toISOString(),label:Array.isArray(overrideQuestions)?"Повтор ошибок":$("testCategory").selectedOptions[0].textContent};
+ $("testResult").hidden=true;
+ if(!pool.length){$("questionCard").innerHTML='<div class="empty-state">В этой категории пока нет вопросов.</div>';return;}
+ renderQuestion();
+}
+function renderQuestion(){
+ const card=$("questionCard");
+ if(!currentTest || !currentTest.questions.length){card.innerHTML='<div class="empty-state">Сначала запусти тест.</div>';return;}
+ const q=currentTest.questions[currentTest.index],key=keyFor(q),saved=currentTest.answers[key];
+ card.innerHTML="";
+ const top=document.createElement("div");top.className="test-top";
+ const number=document.createElement("span");number.textContent="Вопрос "+(currentTest.index+1)+" из "+currentTest.questions.length;
+ const answered=document.createElement("span");answered.textContent="Отвечено: "+Object.keys(currentTest.answers).length;
+ top.append(number,answered);card.appendChild(top);
+ const track=document.createElement("div");track.className="progress-track";
+ const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=(Object.keys(currentTest.answers).length/currentTest.questions.length*100)+"%";track.appendChild(fill);card.appendChild(track);
+ const topic=document.createElement("div");topic.className="question-topic";topic.textContent=(categories[q.cat]||q.topic)+" · "+q.topic;card.appendChild(topic);
+ const title=document.createElement("h3");title.className="question-title";title.textContent=q.q;card.appendChild(title);
+ const answers=document.createElement("div");answers.className="answers";
+ q.o.forEach((option,i)=>{
+   const button=document.createElement("button");button.className="answer-option";button.type="button";
+   const letter=document.createElement("span");letter.className="answer-letter";letter.textContent=String.fromCharCode(65+i);
+   const text=document.createElement("span");text.textContent=option;button.append(letter,text);
+   if(saved){
+     button.disabled=true;
+     if(i===q.a)button.classList.add("correct");
+     if(i===saved.choice&&!saved.correct)button.classList.add("wrong");
+   }else button.addEventListener("click",()=>chooseAnswer(i));
+   answers.appendChild(button);
+ });
+ card.appendChild(answers);
+ const feedback=document.createElement("div");feedback.className="feedback";
+ if(saved){
+   feedback.classList.add("show",saved.correct?"good":"bad");
+   const strong=document.createElement("strong");strong.textContent=saved.correct?"Верно!":"Не совсем. Правильный ответ: "+q.o[q.a];
+   const explanation=document.createElement("p");explanation.textContent=q.e || "Повтори эту тему в справочнике.";
+   feedback.append(strong,explanation);
+ }
+ card.appendChild(feedback);
+ const controls=document.createElement("div");controls.className="test-controls";
+ const prev=document.createElement("button");prev.className="secondary-button";prev.textContent="← Назад";prev.disabled=currentTest.index===0;
+ prev.addEventListener("click",()=>{currentTest.index--;renderQuestion();});
+ const right=document.createElement("div");right.style.display="flex";right.style.gap="8px";right.style.flexWrap="wrap";
+ const finish=document.createElement("button");finish.className="secondary-button";finish.textContent="Завершить и посмотреть итог";finish.addEventListener("click",finishTest);
+ const next=document.createElement("button");next.className="primary-button";next.textContent=currentTest.index===currentTest.questions.length-1?"Завершить →":"Следующий →";
+ next.addEventListener("click",()=>{if(currentTest.index<currentTest.questions.length-1){currentTest.index++;renderQuestion();}else finishTest();});
+ right.append(finish,next);controls.append(prev,right);card.appendChild(controls);
+}
+function chooseAnswer(choice){
+ const q=currentTest.questions[currentTest.index],key=keyFor(q);
+ if(currentTest.answers[key])return;
+ currentTest.answers[key]={choice,correct:choice===q.a,question:q.q,cat:q.cat,topic:q.topic,answer:q.o[q.a],explanation:q.e};
+ renderQuestion();
+}
+function aggregateBy(list,field){
+ const map=new Map();
+ list.forEach(item=>{
+   const name=item[field] || "Без темы";
+   if(!map.has(name))map.set(name,{name,correct:0,answered:0,total:0});
+   const row=map.get(name);row.total++;
+   if(item.answered){row.answered++;if(item.correct)row.correct++;}
+ });
+ return [...map.values()].filter(x=>x.answered>0).sort((a,b)=>(b.correct/b.answered)-(a.correct/a.answered));
+}
+function accuracy(row){return row.answered?Math.round(row.correct/row.answered*100):0;}
+function saveCurrentAttempt(){
+ if(currentTest.saved)return;
+ const items=currentTest.questions.map(q=>{
+   const a=currentTest.answers[keyFor(q)];
+   return {cat:q.cat,topic:q.topic,question:q.q,answered:!!a,correct:!!(a&&a.correct),choice:a?a.choice:null};
+ });
+ const attempted=items.filter(x=>x.answered);
+ const correct=attempted.filter(x=>x.correct).length;
+ const attempt={date:new Date().toISOString(),category:$("testCategory").value,label:currentTest.label,
+   total:items.length,answered:attempted.length,correct,percent:attempted.length?Math.round(correct/attempted.length*100):0,items};
+ const history=safeReadHistory();history.push(attempt);safeWriteHistory(history);
+ currentTest.saved=true;
+ return attempt;
+}
+function finishTest(){
+ if(!currentTest)return;
+ const attempt=saveCurrentAttempt();
+ const items=currentTest.questions.map(q=>{
+   const a=currentTest.answers[keyFor(q)];
+   return {cat:q.cat,topic:q.topic,answered:!!a,correct:!!(a&&a.correct),question:q.q};
+ });
+ const answered=items.filter(x=>x.answered).length;
+ const correct=items.filter(x=>x.answered&&x.correct).length;
+ const percent=answered?Math.round(correct/answered*100):0;
+ const topics=aggregateBy(items,"topic");
+ const cats=aggregateBy(items,"cat");
+ const wrong=currentTest.questions.filter(q=>currentTest.answers[keyFor(q)]&&!currentTest.answers[keyFor(q)].correct);
+ renderTestResult({answered,total:items.length,correct,percent,topics,cats,wrong});
+}
+function renderTopicTable(title,rows){
+ const wrap=document.createElement("div");
+ const h=document.createElement("h3");h.textContent=title;wrap.appendChild(h);
+ const table=document.createElement("table");table.className="topic-table";
+ const thead=document.createElement("thead");thead.innerHTML="<tr><th>Тема</th><th>Верно</th><th>Точность</th></tr>";table.appendChild(thead);
+ const body=document.createElement("tbody");
+ rows.forEach(row=>{
+   const tr=document.createElement("tr");
+   const name=document.createElement("td");name.textContent=row.name;
+   const val=document.createElement("td");val.textContent=row.correct+" / "+row.answered;
+   const chart=document.createElement("td");
+   const pct=accuracy(row);const track=document.createElement("div");track.className="mini-track";
+   const bar=document.createElement("span");bar.style.width=pct+"%";track.appendChild(bar);
+   const label=document.createElement("small");label.textContent=pct+"%";label.style.marginLeft="8px";
+   chart.append(track,label);tr.append(name,val,chart);body.appendChild(tr);
+ });
+ table.appendChild(body);wrap.appendChild(table);return wrap;
+}
+function renderTestResult(data){
+ const panel=$("testResult");panel.hidden=false;panel.innerHTML="";
+ const head=document.createElement("div");head.className="result-head";
+ const ring=document.createElement("div");ring.className="score-ring";ring.style.setProperty("--score",data.percent+"%");
+ const score=document.createElement("strong");score.textContent=data.percent+"%";ring.appendChild(score);
+ const summary=document.createElement("div");summary.className="result-summary";
+ const h=document.createElement("h3");h.textContent=data.percent>=85?"Очень хороший результат":data.percent>=65?"Хорошая основа — есть темы для повтора":"Это начальная диагностика, ошибки помогут выбрать план";
+ const p=document.createElement("p");p.textContent="Правильных ответов: "+data.correct+" из "+data.answered+". Отвечено: "+data.answered+" из "+data.total+".";
+ const p2=document.createElement("p");p2.textContent=data.total>data.answered?"Точность считается по отвеченным вопросам. Пропущенные не считаются правильными.":"Ты ответил на все вопросы этой попытки.";
+ summary.append(h,p,p2);head.append(ring,summary);panel.appendChild(head);
+ const stats=document.createElement("div");stats.className="stat-grid";
+ [["Вопросов",data.total],["Отвечено",data.answered],["Верно",data.correct],["Точность",data.percent+"%"]].forEach(pair=>{
+   const box=document.createElement("div");box.className="stat-card";const strong=document.createElement("strong");strong.textContent=pair[1];const label=document.createElement("span");label.textContent=pair[0];box.append(strong,label);stats.appendChild(box);
+ });
+ panel.appendChild(stats);
+ if(data.cats.length)panel.appendChild(renderTopicTable("Результат по крупным разделам",data.cats.map(x=>({...x,name:categories[x.name]||x.name}))));
+ if(data.topics.length)panel.appendChild(renderTopicTable("Результат по отдельным темам",data.topics));
+ const weak=data.topics.filter(x=>x.answered>=1).slice().sort((a,b)=>accuracy(a)-accuracy(b))[0];
+ const strongTopic=data.topics.slice().sort((a,b)=>accuracy(b)-accuracy(a))[0];
+ if(weak || strongTopic){
+   const note=document.createElement("div");note.className="note-box";
+   note.textContent=(strongTopic?"Лучше всего получилось: "+strongTopic.name+" ("+accuracy(strongTopic)+"%). ":"")+
+     (weak?"Сначала повтори: "+weak.name+" ("+accuracy(weak)+"%).":"");
+   panel.appendChild(note);
+ }
+ const actions=document.createElement("div");actions.className="result-actions";
+ const repeatWrong=document.createElement("button");repeatWrong.className="primary-button";repeatWrong.textContent="Повторить ошибки ("+data.wrong.length+")";repeatWrong.disabled=!data.wrong.length;
+ repeatWrong.addEventListener("click",()=>startTest(data.wrong));
+ const newTest=document.createElement("button");newTest.className="secondary-button";newTest.textContent="Новая попытка";
+ newTest.addEventListener("click",()=>{panel.hidden=true;startTest();});
+ const progress=document.createElement("button");progress.className="secondary-button";progress.textContent="Открыть мой прогресс";
+ progress.addEventListener("click",()=>switchPage("progress"));
+ actions.append(repeatWrong,newTest,progress);panel.appendChild(actions);
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("startTest").addEventListener("click",()=>startTest());
+renderQuestion();
+if(bank.length!==148){console.warn("Ожидалось 148 вопросов; найдено:",bank.length);}
+$("clearHistory").addEventListener("click",()=>{
+ if(!confirm("Удалить сохранённую историю попыток в этом браузере?"))return;
+ safeWriteHistory([]);renderProgress();
+});
+
+function renderProgress(){
+ const root=$("progressContent");root.innerHTML="";
+ const history=safeReadHistory();
+ if(!history.length){
+   const empty=document.createElement("div");empty.className="empty-state";
+   empty.textContent="Пока нет завершённых попыток. Перейди во вкладку «Тест», выбери тему и пройди первую проверку знаний.";
+   root.appendChild(empty);return;
+ }
+ const allItems=history.flatMap(h=>h.items||[]).filter(x=>x.answered);
+ const total=allItems.length,correct=allItems.filter(x=>x.correct).length;
+ const pct=total?Math.round(correct/total*100):0;
+ const cats=aggregateBy(allItems.map(x=>({...x,answered:true})),"cat");
+ const topics=aggregateBy(allItems.map(x=>({...x,answered:true})),"topic");
+ const stats=document.createElement("div");stats.className="stat-grid";
+ [["Попыток",history.length],["Ответов",total],["Верных",correct],["Общая точность",pct+"%"]].forEach(pair=>{
+   const box=document.createElement("div");box.className="stat-card";const strong=document.createElement("strong");strong.textContent=pair[1];const label=document.createElement("span");label.textContent=pair[0];box.append(strong,label);stats.appendChild(box);
+ });root.appendChild(stats);
+ const layout=document.createElement("div");layout.className="progress-layout";
+ if(cats.length)layout.appendChild(renderTopicTable("Общая статистика по разделам",cats.map(x=>({...x,name:categories[x.name]||x.name}))));
+ const topicPanel=document.createElement("div");topicPanel.className="panel progress-card";
+ const h=document.createElement("h3");h.textContent="Что повторять в первую очередь";topicPanel.appendChild(h);
+ const ranked=topics.filter(x=>x.answered>=2).slice().sort((a,b)=>accuracy(a)-accuracy(b));
+ if(!ranked.length){const p=document.createElement("p");p.textContent="Пройди больше вопросов по одной теме — тогда появится более точная оценка.";topicPanel.appendChild(p);}
+ else ranked.slice(0,6).forEach(row=>{
+   const item=document.createElement("div");item.style.margin="12px 0";
+   const line=document.createElement("div");line.style.display="flex";line.style.justifyContent="space-between";line.style.gap="8px";
+   const name=document.createElement("strong");name.textContent=row.name;const label=document.createElement("span");label.textContent=accuracy(row)+"%";line.append(name,label);
+   const track=document.createElement("div");track.className="mini-track";track.style.height="10px";const bar=document.createElement("span");bar.style.width=accuracy(row)+"%";track.appendChild(bar);
+   item.append(line,track);topicPanel.appendChild(item);
+ });
+ layout.appendChild(topicPanel);root.appendChild(layout);
+ const historyPanel=document.createElement("section");historyPanel.className="panel progress-card";historyPanel.style.marginTop="16px";
+ const hh=document.createElement("h3");hh.textContent="Последние попытки";historyPanel.appendChild(hh);
+ const list=document.createElement("div");list.className="history-list";
+ history.slice().reverse().slice(0,15).forEach(item=>{
+   const row=document.createElement("div");row.className="history-item";
+   const left=document.createElement("div");const title=document.createElement("strong");title.textContent=item.label||"Тест";
+   const date=document.createElement("small");date.textContent=new Date(item.date).toLocaleString("ru-RU");
+   left.append(title,date);
+   const right=document.createElement("strong");right.textContent=item.percent+"% · "+item.correct+"/"+item.answered;
+   row.append(left,right);list.appendChild(row);
+ });
+ historyPanel.appendChild(list);root.appendChild(historyPanel);
+}
+renderProgress();
+
+/* Простой режим и локальная версия для повторного посещения без сети. */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+})();
 </script>
 </body>
 </html>
