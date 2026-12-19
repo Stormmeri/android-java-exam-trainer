@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "android-java-study-v5";
+const CACHE_NAME = "android-java-study-v6";
 const ASSETS = [
   "./",
   "./index.html",
