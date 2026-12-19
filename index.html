@@ -3,780 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17253d">
-<meta name="description" content="Бесплатный справочник и экзаменационный тренажёр Android Studio и Java. 27 лекций, практики 8–12, ContentProvider, JSON и подробная статистика тестирования.">
-<title>Android Java — учебный справочник и экзаменационный тренажёр</title>
+<meta name="theme-color" content="#28646b">
+<meta name="description" content="Подробный справочник по Android Studio и Java: 50 экзаменационных вопросов, 27 лекций, практические работы 8–12 и проверка знаний.">
+<title>Android Studio + Java — учебные материалы</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<style>
-:root{
- --bg:#f4f6fa;--surface:#fff;--surface-2:#edf2f8;--ink:#17243a;--muted:#52627a;
- --line:#d9e1eb;--navy:#17253d;--blue:#2459a8;--blue-soft:#eaf1fc;
- --green:#23734c;--green-soft:#eaf6ef;--red:#a83a3a;--red-soft:#fff0ef;
- --amber:#865d12;--amber-soft:#fff6e3;--shadow:0 10px 28px rgba(24,41,66,.055);
- --radius:18px;--content:1280px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid #e3a72d;outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 14px;z-index:20}
-.skip:focus{left:10px}
-.topbar{background:var(--navy);color:#fff}
-.topbar-inner{max-width:var(--content);margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{width:42px;height:42px;border-radius:13px;background:#e8f0fb;color:#183459;display:grid;place-items:center;font-size:23px;font-weight:800;flex:none}
-.brand-title{font-size:17px;font-weight:800;line-height:1.2}
-.brand-subtitle{font-size:12px;color:#c5d2e6}
-.topnav{display:flex;gap:8px;flex-wrap:wrap}
-.nav-tab{border:1px solid #52617a;background:transparent;color:#eaf0f9;padding:9px 14px;border-radius:11px;font-weight:700}
-.nav-tab[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
-.hero{background:linear-gradient(115deg,#203957,#294e75);color:#fff;padding:42px 24px 38px}
-.hero-inner{max-width:var(--content);margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
-.kicker{text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:800;color:#d4e4f7}
-.hero h1{font-size:clamp(30px,4.7vw,48px);line-height:1.14;margin:12px 0 15px;max-width:770px}
-.hero p{margin:0;color:#e4edf7;max-width:780px;font-size:18px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.action-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:12px 17px;text-decoration:none;font-weight:800}
-.action-primary{background:#fff;color:#203957}
-.action-secondary{background:rgba(255,255,255,.1);border-color:#8ba3c1;color:#fff}
-.hero-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.summary-tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:17px}
-.summary-tile strong{display:block;font-size:25px;line-height:1.2}
-.summary-tile span{font-size:13px;color:#dce7f3}
-main{max-width:var(--content);margin:26px auto 60px;padding:0 24px}
-.page{display:none}.page.active{display:block}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.guide-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
-.sidebar{padding:18px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
-.side-heading{font-size:19px;font-weight:850;margin:0 0 10px}
-.search-wrap{position:relative;margin:10px 0 12px}
-.search-wrap input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink)}
-.filter-select,.control-select{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:10px 12px;max-width:100%}
-.filter-select{width:100%;margin-bottom:13px}
-.nav-group{margin:12px 0}
-.nav-group-title{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:850;color:var(--muted);padding:6px 7px}
-.lesson-link{width:100%;display:block;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 9px;color:#29394f;font-size:14px;line-height:1.35}
-.lesson-link:hover{background:var(--surface-2)}
-.lesson-link[aria-current="page"]{background:var(--blue-soft);color:#194a8b;font-weight:800}
-.content-panel{padding:clamp(20px,3vw,34px);min-height:580px}
-.eyebrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px;font-weight:750;margin-bottom:8px}
-.pill{display:inline-block;background:var(--blue-soft);color:#214f8d;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}
-.content-panel h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:5px 0 16px}
-.content-panel h3{font-size:19px;margin:26px 0 8px;line-height:1.3}
-.content-panel p{margin:8px 0 14px}
-.simple-box{background:#edf5ff;border:1px solid #cfe0f8;border-left:5px solid #4779b5;border-radius:12px;padding:17px 18px;margin:16px 0 22px}
-.simple-box strong{display:block;margin-bottom:4px;color:#234c80}
-.content-section{margin-top:22px;padding-top:5px}
-.content-section ul,.content-section ol{padding-left:24px;margin:9px 0 14px}
-.content-section li{padding-left:3px;margin:7px 0}
-.code-card{background:#111c2c;color:#eaf0f7;border-radius:13px;margin:14px 0 20px;overflow:hidden}
-.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#1c2a3e;color:#b9c9dd;font-size:12px}
-.copy-button{background:#344a65;color:white;border:1px solid #59708d;border-radius:8px;padding:5px 9px;font-size:12px}
-pre{margin:0;padding:16px;overflow:auto;white-space:pre;tab-size:4;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
-.note-box{background:var(--amber-soft);border-left:4px solid #d6a13a;padding:13px 15px;border-radius:9px;margin:14px 0}
-.mistake-box{background:var(--red-soft);border-left:4px solid #c35c54;padding:13px 15px;border-radius:9px;margin:14px 0}
-.check-box{background:var(--green-soft);border-left:4px solid #5b9c76;padding:13px 15px;border-radius:9px;margin:14px 0}
-.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.mini-card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px}
-.mini-card strong{display:block;margin-bottom:4px}
-.detail-toggle{display:inline-flex;gap:8px;align-items:center;margin:14px 0 0;background:#f6f8fb;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#263c58;font-weight:750}
-.hidden-detail{display:none}
-.hidden-detail.open{display:block}
-.simple-mode #guideContent .detail-only{display:none}
-.simple-mode.show-details #guideContent .detail-only{display:block}
-.detail-reveal{display:none;margin:12px 0 18px}
-.simple-mode .detail-reveal{display:inline-flex}
-.entry-footer{display:flex;justify-content:space-between;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
-.text-button{border:1px solid var(--line);background:#fff;padding:10px 13px;border-radius:10px;color:#233b59;font-weight:750}
-.section-intro{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
-.section-intro h2{font-size:28px;line-height:1.2;margin:0 0 7px}
-.section-intro p{color:var(--muted);margin:0;max-width:850px}
-.test-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:16px}
-.test-settings,.test-card,.progress-card{padding:22px}
-.field-label{display:block;font-size:13px;color:var(--muted);font-weight:800;margin:0 0 6px}
-.test-settings select{width:100%;margin-bottom:14px}
-.test-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.start-test{width:100%;border:0;background:var(--blue);color:#fff;padding:13px 16px;border-radius:11px;font-weight:850}
-.tiny-hint{font-size:13px;color:var(--muted);margin-top:12px}
-.test-card{min-height:370px}
-.test-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:800}
-.progress-track{height:9px;background:#e7edf5;border-radius:99px;overflow:hidden;margin:12px 0 22px}
-.progress-fill{height:100%;background:#4379bd;width:0%;transition:width .15s}
-.question-topic{font-size:13px;color:var(--muted);margin-bottom:7px}
-.question-title{font-size:22px;line-height:1.35;font-weight:850;margin:0 0 17px}
-.answers{display:grid;gap:10px}
-.answer-option{width:100%;display:flex;gap:11px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 13px;color:var(--ink)}
-.answer-option:hover:not(:disabled){background:#f4f7fb;border-color:#aabbd1}
-.answer-letter{width:27px;height:27px;display:grid;place-items:center;flex:none;background:#edf1f6;border-radius:8px;font-weight:850}
-.answer-option.correct{background:var(--green-soft);border:2px solid #5d9c77}
-.answer-option.correct .answer-letter{background:var(--green);color:white}
-.answer-option.wrong{background:var(--red-soft);border:2px solid #c35c54}
-.answer-option.wrong .answer-letter{background:var(--red);color:white}
-.feedback{display:none;border:1px solid var(--line);background:#f7f9fc;padding:14px;border-radius:11px;margin-top:14px}
-.feedback.show{display:block}
-.feedback.good{background:var(--green-soft);border-color:#b4d9c3}
-.feedback.bad{background:var(--red-soft);border-color:#e5b3b0}
-.test-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
-.primary-button{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 15px;font-weight:800}
-.secondary-button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:750}
-.result-panel{margin-top:16px;padding:22px}
-.result-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
-.score-ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4b83bd var(--score,0%),#e7edf5 0);position:relative}
-.score-ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
-.score-ring strong{position:relative;z-index:1;font-size:25px}
-.result-summary h3{margin:0 0 5px}
-.topic-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:14px}
-.topic-table th,.topic-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.topic-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.mini-track{height:8px;min-width:70px;border-radius:99px;background:#e8edf4;overflow:hidden}
-.mini-track span{height:100%;display:block;background:#5587be}
-.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
-.stat-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
-.stat-card strong{display:block;font-size:27px;line-height:1.2}
-.stat-card span{font-size:13px;color:var(--muted)}
-.progress-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.history-list{display:grid;gap:10px}
-.history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px}
-.history-item strong{display:block}
-.history-item small{color:var(--muted)}
-.empty-state{padding:24px;border:1px dashed #b7c4d4;border-radius:14px;color:var(--muted);background:#fafbfd;text-align:center}
-.privacy-note{font-size:13px;color:var(--muted);background:#f7f9fc;padding:13px;border-radius:10px;margin-top:14px}
-.footer{max-width:var(--content);margin:0 auto 30px;padding:0 24px;color:var(--muted);font-size:13px}
-.mode-switch{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.mode-switch input{width:18px;height:18px;accent-color:var(--blue)}
-body.simple-mode{font-size:18px}
-body.simple-mode .lesson-link{font-size:15px}
-body.simple-mode .content-panel p,body.simple-mode .content-panel li{line-height:1.75}
-@media(max-width:980px){
- .hero-inner{grid-template-columns:1fr}.hero-summary{max-width:600px}
- .guide-layout{grid-template-columns:280px minmax(0,1fr)}
- .test-grid{grid-template-columns:1fr}
-}
-@media(max-width:720px){
- .topbar-inner{align-items:flex-start;flex-direction:column;padding:14px 16px}
- .topnav{width:100%}.nav-tab{flex:1;padding:9px 8px;font-size:14px}
- .hero{padding:30px 16px}.hero-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
- main{padding:0 14px;margin-top:15px}
- .guide-layout{grid-template-columns:1fr}
- .sidebar{position:static;max-height:none}
- .content-panel{min-height:0;padding:20px 17px}
- .card-grid,.progress-layout{grid-template-columns:1fr}
- .test-options{grid-template-columns:1fr}
- .stat-grid{grid-template-columns:repeat(2,1fr)}
- .result-head{grid-template-columns:1fr;justify-items:start}
- .entry-footer{flex-direction:column}
- .section-intro{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+<link rel="stylesheet" href="./app-v2.css">
 </head>
 <body>
-<a class="skip" href="#main">Перейти к содержанию</a>
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">A</div>
-      <div><div class="brand-title">Android Studio · Java</div><div class="brand-subtitle">Справочник и подготовка к экзамену</div></div>
+      <div class="brand-mark" aria-hidden="true">AJ</div>
+      <div>
+        <div class="brand-name">Android Studio · Java</div>
+        <div class="brand-caption">Учебные материалы и подготовка к экзамену</div>
+      </div>
     </div>
-    <nav class="topnav" aria-label="Основная навигация">
-      <button class="nav-tab" data-page="guide" aria-selected="true">Справочник</button>
-      <button class="nav-tab" data-page="test" aria-selected="false">Тест</button>
-      <button class="nav-tab" data-page="progress" aria-selected="false">Мой прогресс</button>
+    <nav class="main-nav" aria-label="Основные разделы">
+      <button class="main-tab" data-area="study" aria-selected="true">Материалы</button>
+      <button class="main-tab" data-area="practice" aria-selected="false">Практикум</button>
+      <button class="main-tab" data-area="test" aria-selected="false">Проверка</button>
+      <button class="main-tab" data-area="progress" aria-selected="false">Статистика</button>
     </nav>
+    <div class="top-meta">50 билетов · 27 лекций · 11 практик</div>
+  </div>
+</header>
+<div class="subbar">
+  <div class="subbar-inner">
+    <span>Android Studio</span><span class="dot">/</span>
+    <strong id="currentSectionLabel">Материалы курса</strong>
+    <span class="dot">/</span><span id="currentItemLabel">Экзаменационные вопросы</span>
   </div>
 </div>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="kicker">Учись спокойно · шаг за шагом</div>
-      <h1>Пойми Android и Java. Подготовься к теории и практике.</h1>
-      <p>Один сайт: понятный справочник по лекциям и практическим работам, примеры кода, подсказки для Android Studio и тренажёр с разбором ошибок.</p>
-      <div class="hero-actions">
-        <button class="action-button action-primary" data-open-page="guide">Начать со справочника</button>
-        <button class="action-button action-secondary" data-open-page="test">Проверить знания</button>
-      </div>
-    </div>
-    <div class="hero-summary" aria-label="Что находится на сайте">
-      <div class="summary-tile"><strong id="lessonCount">27</strong><span>основных лекций</span></div>
-      <div class="summary-tile"><strong id="questionCount">148</strong><span>вопросов в тесте</span></div>
-      <div class="summary-tile"><strong>8–12</strong><span>практические работы</span></div>
-      <div class="summary-tile"><strong>Java</strong><span>XML + Design / Palette</span></div>
-    </div>
-  </div>
-</section>
-
 <main id="main">
-  <section class="page active" id="page-guide" aria-labelledby="guideHeading">
-    <div class="section-intro">
-      <div><h2 id="guideHeading">Учебный справочник</h2><p>Выбери лекцию или практику слева. Начинай с блока «Простыми словами», а подробности и код открывай постепенно.</p></div>
-      <label class="mode-switch"><input type="checkbox" id="simpleMode" checked> Простой режим</label>
-    </div>
-    <div class="guide-layout">
-      <aside class="panel sidebar" aria-label="Оглавление справочника">
-        <h3 class="side-heading">Оглавление</h3>
-        <div class="search-wrap"><input type="search" id="guideSearch" placeholder="Найти тему или термин..." aria-label="Поиск по справочнику"></div>
-        <select id="guideFilter" class="filter-select" aria-label="Фильтр материалов">
-          <option value="all">Все материалы</option>
-          <option value="lessons">27 основных лекций</option>
-          <option value="practices">Практики 8–12</option>
-          <option value="extras">Дополнительные лекции Moodle</option>
-          <option value="examTopics">Дополнительные темы к экзамену</option>
-          <option value="project">Большая задача PlantCare</option>
-          <option value="glossary">Словарь терминов</option>
-        </select>
-        <nav id="lessonNav" aria-label="Темы справочника"></nav>
+  <section class="area active" id="area-study" aria-label="Справочные материалы">
+    <div class="workspace">
+      <aside class="rail" aria-label="Содержание учебника">
+        <div class="rail-head">
+          <h2 class="rail-title">Содержание</h2>
+          <p class="rail-subtitle">Выбери вопрос, лекцию или дополнительный материал.</p>
+        </div>
+        <div class="search-box">
+          <input id="studySearch" type="search" placeholder="Поиск по названию и тексту" aria-label="Поиск по учебным материалам">
+        </div>
+        <div class="rail-filter" id="studyFilters" aria-label="Фильтр материалов">
+          <button class="filter-chip active" data-filter="all">Все</button>
+          <button class="filter-chip" data-filter="exam">50 вопросов</button>
+          <button class="filter-chip" data-filter="lesson">Лекции</button>
+          <button class="filter-chip" data-filter="extra">Дополнительно</button>
+        </div>
+        <nav class="tree-list" id="studyTree"></nav>
       </aside>
-      <article class="panel content-panel" id="guideContent" aria-live="polite">
-        <p>Загружаю материалы…</p>
+
+      <article class="content" id="studyContent" aria-live="polite">
+        <div class="empty-article">Загружаю материалы курса…</div>
       </article>
     </div>
   </section>
 
-  <section class="page" id="page-test" aria-labelledby="testHeading">
-    <div class="section-intro">
-      <div><h2 id="testHeading">Экзаменационный тест</h2><p>Отвечай без спешки. После каждого ответа будет объяснение. В конце увидишь точность по темам и вопросы, которые стоит повторить.</p></div>
-    </div>
-    <div class="test-grid">
-      <section class="panel test-settings">
-        <h3 style="margin-top:0">Настройка попытки</h3>
-        <label class="field-label" for="testCategory">Тема</label>
-        <select class="control-select" id="testCategory">
-          <option value="all">Все темы</option>
-          <option value="core">Android и компоненты</option>
-          <option value="lifecycle">Activity, Intent и Fragment</option>
-          <option value="ui">XML и интерфейс</option>
-          <option value="lists">Списки и адаптеры</option>
-          <option value="threads">Потоки и AsyncTask</option>
-          <option value="data">JSON, файлы и SQLite</option>
-          <option value="system">Service и системные компоненты</option>
-          <option value="web">WebView и сеть</option>
-          <option value="build">Gradle и сборка</option>
-          <option value="practical">Практические работы и меню</option>
-          <option value="providers">ContentProvider и JSON</option>
-        </select>
-        <div class="test-options">
-          <div><label class="field-label" for="testLength">Длина теста</label><select class="control-select" id="testLength"><option value="all">Весь банк вопросов</option><option value="20">20 вопросов</option><option value="10">10 вопросов</option></select></div>
-          <div><label class="field-label" for="testOrder">Порядок</label><select class="control-select" id="testOrder"><option value="shuffle">Случайный</option><option value="normal">По порядку</option></select></div>
+  <section class="area" id="area-practice" aria-label="Практические работы">
+    <div class="practice-shell">
+      <aside class="practice-rail">
+        <div class="rail-head">
+          <h2 class="rail-title">Практические работы</h2>
+          <p class="rail-subtitle">Работы сгруппированы по номерам и этапам.</p>
         </div>
-        <button class="start-test" id="startTest">Начать тест</button>
-        <div class="tiny-hint">Можно пройти сначала одну тему, а потом весь банк. Таймера нет — думай столько, сколько нужно.</div>
-      </section>
-      <section class="panel test-card" id="questionCard">
-        <div class="empty-state">Выбери тему и нажми «Начать тест». Текущая попытка появится здесь.</div>
-      </section>
+        <div class="practice-filter" id="practiceFilters">
+          <button class="filter-chip active" data-practice-filter="all">Все</button>
+          <button class="filter-chip" data-practice-filter="8">8</button>
+          <button class="filter-chip" data-practice-filter="9">9</button>
+          <button class="filter-chip" data-practice-filter="10">10</button>
+          <button class="filter-chip" data-practice-filter="11">11</button>
+          <button class="filter-chip" data-practice-filter="12">12</button>
+        </div>
+        <nav class="practice-list" id="practiceList"></nav>
+      </aside>
+
+      <article class="content" id="practiceContent" aria-live="polite">
+        <div class="empty-article">Выбери практическую работу слева.</div>
+      </article>
     </div>
-    <section class="panel result-panel" id="testResult" hidden aria-live="polite"></section>
   </section>
 
-  <section class="page" id="page-progress" aria-labelledby="progressHeading">
-    <div class="section-intro">
-      <div><h2 id="progressHeading">Мой прогресс</h2><p>Здесь собраны завершённые попытки, общий результат и темы, которые нужно повторить в первую очередь.</p></div>
-      <button class="secondary-button" id="clearHistory">Очистить историю</button>
+  <section class="area" id="area-test" aria-label="Проверка знаний">
+    <div class="quiz-layout">
+      <aside class="quiz-settings">
+        <h2>Параметры проверки</h2>
+        <div class="field">
+          <label for="quizCategory">Раздел вопросов</label>
+          <select id="quizCategory">
+            <option value="all">Все разделы</option>
+            <option value="Основы Android">Основы Android</option>
+            <option value="Жизненный цикл">Жизненный цикл</option>
+            <option value="Activity и Intent">Activity и Intent</option>
+            <option value="Context">Context</option>
+            <option value="Ресурсы">Ресурсы</option>
+            <option value="Интерфейс">Интерфейс</option>
+            <option value="Списки">Списки</option>
+            <option value="Навигация и диалоги">Навигация и диалоги</option>
+            <option value="Фоновые задачи">Фоновые задачи</option>
+            <option value="SQLite">SQLite</option>
+            <option value="Файлы">Файлы</option>
+            <option value="Данные">Данные</option>
+            <option value="Fragment и Activity">Fragment и Activity</option>
+            <option value="Сеть">Сеть</option>
+            <option value="Системные функции">Системные функции</option>
+            <option value="Сборка">Сборка</option>
+            <option value="Сборка и отладка">Сборка и отладка</option>
+            <option value="Практические работы">Практические работы</option>
+            <option value="Код и сценарии">Код и сценарии</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quizKind">Тип вопросов</label>
+          <select id="quizKind">
+            <option value="all">Теория и практические ситуации</option>
+            <option value="concept">Теоретические понятия</option>
+            <option value="case">Разбор кода и ситуаций</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quizLength">Количество вопросов</label>
+          <select id="quizLength">
+            <option value="10">10 вопросов</option>
+            <option value="20">20 вопросов</option>
+            <option value="50">50 вопросов · пробный экзамен</option>
+            <option value="all">Весь выбранный банк</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Режим</label>
+          <div class="mode-row">
+            <button type="button" class="mode-option active" data-quiz-mode="practice">Тренировка</button>
+            <button type="button" class="mode-option" data-quiz-mode="exam">Экзамен</button>
+          </div>
+        </div>
+        <button class="primary-button" id="startQuiz" style="width:100%">Начать проверку</button>
+        <p class="notice">В режиме «Тренировка» разбор показывается после ответа. В режиме «Экзамен» правильные ответы и пояснения открываются только в конце попытки.</p>
+      </aside>
+
+      <div>
+        <section class="quiz-card" id="quizCard">
+          <div class="empty-article">Выбери тему и количество вопросов, затем нажми «Начать проверку».</div>
+        </section>
+        <section class="quiz-summary" id="quizSummary" hidden aria-live="polite"></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area-progress" aria-label="Статистика результатов">
+    <div class="content-head" style="border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:16px">
+      <div class="crumbs"><span class="kind">РЕЗУЛЬТАТЫ</span><span>Локальная история попыток</span></div>
+      <h1>Статистика подготовки</h1>
+      <p class="lead">Здесь видно, какие разделы уже получаются, а какие нужно повторить. Результаты сохраняются в этом браузере.</p>
+      <div style="margin-top:13px"><button class="danger-button" id="clearProgress">Очистить историю</button></div>
     </div>
     <div id="progressContent"></div>
-    <div class="privacy-note">История хранится только в локальном хранилище этого браузера. Аккаунт не нужен; результаты не отправляются на сервер и не синхронизируются с другими устройствами.</div>
+    <p class="notice">История хранится только в localStorage этого браузера. Аккаунт не нужен; результаты не отправляются на сервер и не синхронизируются между устройствами.</p>
   </section>
 </main>
 
-<footer class="footer">Учебный проект по материалам курса Android Studio и Java: 27 основных лекций, дополнительные страницы Moodle, практические работы 8–12 и пример экзаменационного задания. Визуальные элементы в практиках добавляются через Design / Palette; Java используется для логики.</footer>
-
-<script src="questions.js"></script>
-<script src="guide-data.js"></script>
-<script src="guide-data-2.js"></script>
-<script src="practice-data.js"></script>
-<script src="exam-topics.js"></script>
-<script>
-(function(){
-"use strict";
-const $ = id => document.getElementById(id);
-const bank = window.ANDROID_QUESTION_BANK || [];
-const guide = window.ANDROID_GUIDE || {lessons:[],practices:[],extras:[],glossary:[],project:null};
-const categories = {
- core:"Android и компоненты", lifecycle:"Activity, Intent и Fragment", ui:"XML и интерфейс",
- lists:"Списки и адаптеры", threads:"Потоки и AsyncTask", data:"JSON, файлы и SQLite",
- system:"Service и системные компоненты", web:"WebView и сеть", build:"Gradle и сборка",
- practical:"Практические работы и меню", providers:"ContentProvider и JSON"
-};
-const historyKey = "androidJavaStudyHistoryV2";
-let selectedEntry = null;
-let visibleEntries = [];
-let currentTest = null;
-
-function safeReadHistory(){
- try { const value = JSON.parse(localStorage.getItem(historyKey) || "[]"); return Array.isArray(value) ? value : []; }
- catch(e){ return []; }
-}
-function safeWriteHistory(items){
- try { localStorage.setItem(historyKey, JSON.stringify(items.slice(-30))); }
- catch(e){ console.warn("Не удалось сохранить историю", e); }
-}
-function switchPage(name){
- document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + name));
- document.querySelectorAll(".nav-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.page === name)));
- if(name === "progress") renderProgress();
- if(name === "guide") $("guideSearch").focus({preventScroll:true});
- window.scrollTo({top:0,behavior:"auto"});
-}
-document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => switchPage(b.dataset.page)));
-document.querySelectorAll("[data-open-page]").forEach(b => b.addEventListener("click", () => switchPage(b.dataset.openPage)));
-
-function makeGlossaryEntry(){
- return {id:"glossary",title:"Словарь терминов",group:"Словарь",kind:"glossary",glossary:guide.glossary || []};
-}
-const projectEntry = guide.project ? {...guide.project,id:"plantcare",kind:"project"} : null;
-function getAllEntries(){
- const list = [];
- (guide.lessons || []).forEach(x => list.push({...x,kind:"lesson"}));
- (guide.practices || []).forEach(x => list.push({...x,kind:"practice"}));
- (guide.extras || []).forEach(x => list.push({...x,kind:"extra"}));
- (guide.examTopics || []).forEach(x => list.push({...x,kind:"examTopic"}));
- if(projectEntry) list.push(projectEntry);
- list.push(makeGlossaryEntry());
- return list;
-}
-const allEntries = getAllEntries();
-function entryTypeLabel(e){
- return ({lesson:"Основная лекция",practice:"Практическая работа",extra:"Дополнительная лекция Moodle",examTopic:"Дополнительная тема к экзамену",project:"Экзаменационный проект",glossary:"Словарь"})[e.kind] || "Материал";
-}
-function entrySearchText(e){
- return JSON.stringify(e).toLowerCase();
-}
-function filterEntries(){
- const type = $("guideFilter").value;
- const q = $("guideSearch").value.trim().toLowerCase();
- visibleEntries = allEntries.filter(e => {
-   const typeOk = type === "all" ||
-     (type === "lessons" && e.kind === "lesson") ||
-     (type === "practices" && e.kind === "practice") ||
-     (type === "extras" && e.kind === "extra") ||
-     (type === "examTopics" && e.kind === "examTopic") ||
-     (type === "project" && e.kind === "project") ||
-     (type === "glossary" && e.kind === "glossary");
-   const qOk = !q || entrySearchText(e).includes(q);
-   return typeOk && qOk;
- });
- renderNav();
- if(!visibleEntries.some(e => e.id === (selectedEntry && selectedEntry.id))){
-   selectedEntry = visibleEntries[0] || null;
- }
- if(selectedEntry) renderEntry(selectedEntry);
- else $("guideContent").innerHTML = '<div class="empty-state">Ничего не найдено. Измени поисковую фразу или фильтр.</div>';
-}
-function renderNav(){
- const root = $("lessonNav");
- root.innerHTML = "";
- const groups = new Map();
- visibleEntries.forEach(e => {
-   const group = e.group || (e.kind === "practice" ? "Практические работы" : "Дополнительные материалы");
-   if(!groups.has(group)) groups.set(group, []);
-   groups.get(group).push(e);
- });
- groups.forEach((items, group) => {
-   const section = document.createElement("div");
-   section.className = "nav-group";
-   const title = document.createElement("div");
-   title.className = "nav-group-title";
-   title.textContent = group;
-   section.appendChild(title);
-   items.forEach(item => {
-     const button = document.createElement("button");
-     button.className = "lesson-link";
-     button.textContent = item.title;
-     button.setAttribute("aria-current", String(!!selectedEntry && selectedEntry.id === item.id ? "page" : "false"));
-     button.addEventListener("click", () => {
-       selectedEntry = item;
-       renderNav();
-       renderEntry(item);
-       if(window.matchMedia("(max-width:720px)").matches) $("guideContent").scrollIntoView({behavior:"smooth",block:"start"});
-     });
-     section.appendChild(button);
-   });
-   root.appendChild(section);
- });
-}
-function makeSection(parent, title, content){
- const section = document.createElement("section");
- section.className = "content-section";
- const h = document.createElement("h3"); h.textContent = title;
- section.appendChild(h);
- if(typeof content === "string"){
-   const p = document.createElement("p"); p.textContent = content; section.appendChild(p);
- } else if(Array.isArray(content)){
-   const list = document.createElement("ol");
-   content.forEach(text => { const li=document.createElement("li"); li.textContent=text; list.appendChild(li); });
-   section.appendChild(list);
- }
- parent.appendChild(section);
- return section;
-}
-function makeCode(parent, code, label){
- if(!code) return;
- const codeText = Array.isArray(code) ? code.join("\n") : String(code);
- const wrapper = document.createElement("div"); wrapper.className = "code-card detail-only";
- const head = document.createElement("div"); head.className = "code-head";
- const name = document.createElement("span"); name.textContent = label || "Пример кода";
- const copy = document.createElement("button"); copy.className = "copy-button"; copy.type = "button"; copy.textContent = "Копировать";
- const pre = document.createElement("pre"); const codeEl = document.createElement("code"); codeEl.textContent = codeText; pre.appendChild(codeEl);
- copy.addEventListener("click", async () => {
-   try {
-     await navigator.clipboard.writeText(codeText);
-     copy.textContent = "Скопировано";
-     setTimeout(() => copy.textContent = "Копировать", 1400);
-   } catch(e) {
-     const range = document.createRange(); range.selectNodeContents(codeEl);
-     const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
-     copy.textContent = "Выделено — Ctrl+C";
-   }
- });
- head.append(name, copy); wrapper.append(head, pre); parent.appendChild(wrapper);
-}
-function makeBulletList(parent, items, ordered){
- if(!items || !items.length) return;
- const list = document.createElement(ordered ? "ol" : "ul");
- items.forEach(x => { const li=document.createElement("li"); li.textContent=x; list.appendChild(li); });
- parent.appendChild(list);
-}
-function renderGenericEntry(e){
- document.body.classList.remove("show-details");
- const root = $("guideContent"); root.innerHTML = "";
- const eyebrow = document.createElement("div"); eyebrow.className = "eyebrow";
- const label = document.createElement("span"); label.className = "pill"; label.textContent = entryTypeLabel(e);
- eyebrow.appendChild(label);
- if(e.level){ const level=document.createElement("span"); level.textContent="Сложность: "+e.level; eyebrow.appendChild(level); }
- root.appendChild(eyebrow);
- const title = document.createElement("h2"); title.textContent=e.title; root.appendChild(title);
- if(e.sourceNote){ const source=document.createElement("div"); source.className="note-box"; source.textContent=e.sourceNote; root.appendChild(source); }
- const simple = document.createElement("div"); simple.className="simple-box";
- const strong=document.createElement("strong"); strong.textContent="Простыми словами";
- const p=document.createElement("p"); p.textContent=e.simple || e.goal || "";
- simple.append(strong,p); root.appendChild(simple);
- const reveal = document.createElement("button"); reveal.className="detail-reveal text-button";
- reveal.type="button"; reveal.textContent="Показать подробный разбор и примеры кода";
- reveal.addEventListener("click",()=>{document.body.classList.toggle("show-details");reveal.textContent=document.body.classList.contains("show-details")?"Скрыть подробный разбор":"Показать подробный разбор и примеры кода";});
- root.appendChild(reveal);
- if(e.goal) makeSection(root,"Цель работы",e.goal);
- if(e.detail) makeSection(root,"Подробное объяснение",e.detail).classList.add("detail-only");
- if(e.designer && e.designer.length){
-   const sec=makeSection(root,"Шаг 1. Собери интерфейс в Android Studio",[]);
-   const tip=document.createElement("div"); tip.className="note-box";
-   tip.textContent="В этой подготовке интерфейс создаём мышью: Design → Palette → перетаскивание элементов → Attributes → назначение id. Код ниже использует уже созданные элементы.";
-   sec.appendChild(tip); makeBulletList(sec,e.designer,true);
- }
- if(e.steps && e.steps.length) makeSection(root,"Шаг 2. Напиши логику на Java",e.steps);
- if(e.workflow && e.workflow.length) makeSection(root,"План реализации по шагам",e.workflow);
- if(e.explain && e.explain.length){
-   const sec=makeSection(root,"Как это устроено",[]); sec.classList.add("detail-only");
-   const cards=document.createElement("div");cards.className="card-grid";
-   e.explain.forEach((x,i)=>{const card=document.createElement("div");card.className="mini-card";const b=document.createElement("strong");b.textContent="Пояснение "+(i+1);const t=document.createElement("div");t.textContent=x;card.append(b,t);cards.appendChild(card);});
-   sec.appendChild(cards);
- }
- if(e.connections && e.connections.length) makeSection(root,"Как это связано с лекциями и другими практиками",e.connections).classList.add("detail-only");
- if(e.code) makeCode(root,e.code,"Java / XML — учебный пример");
- if(e.caution){const box=document.createElement("div");box.className="note-box";box.textContent=e.caution;root.appendChild(box);}
- if(e.links && e.links.length){
-   const sec=makeSection(root,"Официальная документация",[]);
-   sec.classList.add("detail-only");
-   const list=document.createElement("ul");
-   e.links.forEach(item=>{
-     const li=document.createElement("li");const a=document.createElement("a");
-     a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.label;
-     li.appendChild(a);list.appendChild(li);
-   });
-   sec.appendChild(list);
- }
- if(e.mistakes && e.mistakes.length){
-   const sec=makeSection(root,"Частые ошибки",[]); sec.classList.add("detail-only");
-   const box=document.createElement("div");box.className="mistake-box";makeBulletList(box,e.mistakes,false);sec.appendChild(box);
- }
- if(e.exam || e.check){
-   const box=document.createElement("div");box.className="check-box";
-   const strong=document.createElement("strong");strong.textContent="Проверь себя";
-   const text=document.createElement("p");text.textContent=e.exam || e.check;
-   box.append(strong,text);root.appendChild(box);
- }
- if(e.project){
-   const box=document.createElement("div");box.className="note-box";box.textContent=e.project;root.appendChild(box);
- }
- const footer=document.createElement("div");footer.className="entry-footer";
- const previous=document.createElement("button");previous.className="text-button";previous.textContent="← Предыдущая тема";
- const next=document.createElement("button");next.className="text-button";next.textContent="Следующая тема →";
- const idx=visibleEntries.findIndex(x=>x.id===e.id);
- previous.disabled=idx<=0; next.disabled=idx<0||idx>=visibleEntries.length-1;
- previous.addEventListener("click",()=>selectVisible(idx-1));
- next.addEventListener("click",()=>selectVisible(idx+1));
- footer.append(previous,next);root.appendChild(footer);
- applySimpleMode();
-}
-function renderProject(e){
- renderGenericEntry(e);
-}
-function renderGlossary(e){
- const root=$("guideContent");root.innerHTML="";
- const pill=document.createElement("div");pill.className="eyebrow";pill.innerHTML='<span class="pill">Словарь</span>';
- root.appendChild(pill);
- const title=document.createElement("h2");title.textContent=e.title;root.appendChild(title);
- const intro=document.createElement("p");intro.textContent="Короткие определения основных слов курса. Открой нужное понятие, затем найди его в соответствующей лекции.";root.appendChild(intro);
- const search=document.createElement("input");search.type="search";search.placeholder="Найти определение…";search.className="filter-select";search.setAttribute("aria-label","Поиск по словарю");root.appendChild(search);
- const list=document.createElement("div");list.className="content-section";root.appendChild(list);
- function draw(q){
-   list.innerHTML="";
-   (e.glossary || []).filter(pair => !q || (pair[0]+" "+pair[1]).toLowerCase().includes(q)).forEach(pair=>{
-     const card=document.createElement("div");card.className="mini-card";card.style.marginBottom="9px";
-     const b=document.createElement("strong");b.textContent=pair[0];const p=document.createElement("p");p.textContent=pair[1];p.style.margin="2px 0";
-     card.append(b,p);list.appendChild(card);
-   });
- }
- search.addEventListener("input",()=>draw(search.value.trim().toLowerCase()));
- draw("");
-}
-function selectVisible(idx){
- if(idx<0||idx>=visibleEntries.length)return;
- selectedEntry=visibleEntries[idx];renderNav();renderEntry(selectedEntry);
- $("guideContent").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function renderEntry(e){
- if(!e)return;
- if(e.kind==="glossary") renderGlossary(e);
- else renderGenericEntry(e);
-}
-$("guideSearch").addEventListener("input",filterEntries);
-$("guideFilter").addEventListener("change",filterEntries);
-function applySimpleMode(){
- document.body.classList.toggle("simple-mode",$("simpleMode").checked);
-}
-$("simpleMode").addEventListener("change",applySimpleMode);
-$("lessonCount").textContent=(guide.lessons || []).length;
-$("questionCount").textContent=bank.length;
-filterEntries();
-
-/* ------------------------- TEST ENGINE ------------------------- */
-function shuffle(array){
- const a=array.slice();
- for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
- return a;
-}
-function keyFor(q){return q.cat+"|"+q.topic+"|"+q.q;}
-function startTest(overrideQuestions){
- let pool;
- if(Array.isArray(overrideQuestions)) pool=overrideQuestions.slice();
- else {
-   const cat=$("testCategory").value;
-   pool=bank.filter(q=>cat==="all"||q.cat===cat);
-   const length=$("testLength").value;
-   if(length!=="all") pool=shuffle(pool).slice(0,Number(length));
-   if($("testOrder").value==="shuffle") pool=shuffle(pool);
- }
- currentTest={questions:pool,answers:{},index:0,saved:false,startedAt:new Date().toISOString(),label:Array.isArray(overrideQuestions)?"Повтор ошибок":$("testCategory").selectedOptions[0].textContent};
- $("testResult").hidden=true;
- if(!pool.length){$("questionCard").innerHTML='<div class="empty-state">В этой категории пока нет вопросов.</div>';return;}
- renderQuestion();
-}
-function renderQuestion(){
- const card=$("questionCard");
- if(!currentTest || !currentTest.questions.length){card.innerHTML='<div class="empty-state">Сначала запусти тест.</div>';return;}
- const q=currentTest.questions[currentTest.index],key=keyFor(q),saved=currentTest.answers[key];
- card.innerHTML="";
- const top=document.createElement("div");top.className="test-top";
- const number=document.createElement("span");number.textContent="Вопрос "+(currentTest.index+1)+" из "+currentTest.questions.length;
- const answered=document.createElement("span");answered.textContent="Отвечено: "+Object.keys(currentTest.answers).length;
- top.append(number,answered);card.appendChild(top);
- const track=document.createElement("div");track.className="progress-track";
- const fill=document.createElement("div");fill.className="progress-fill";fill.style.width=(Object.keys(currentTest.answers).length/currentTest.questions.length*100)+"%";track.appendChild(fill);card.appendChild(track);
- const topic=document.createElement("div");topic.className="question-topic";topic.textContent=(categories[q.cat]||q.topic)+" · "+q.topic;card.appendChild(topic);
- const title=document.createElement("h3");title.className="question-title";title.textContent=q.q;card.appendChild(title);
- const answers=document.createElement("div");answers.className="answers";
- q.o.forEach((option,i)=>{
-   const button=document.createElement("button");button.className="answer-option";button.type="button";
-   const letter=document.createElement("span");letter.className="answer-letter";letter.textContent=String.fromCharCode(65+i);
-   const text=document.createElement("span");text.textContent=option;button.append(letter,text);
-   if(saved){
-     button.disabled=true;
-     if(i===q.a)button.classList.add("correct");
-     if(i===saved.choice&&!saved.correct)button.classList.add("wrong");
-   }else button.addEventListener("click",()=>chooseAnswer(i));
-   answers.appendChild(button);
- });
- card.appendChild(answers);
- const feedback=document.createElement("div");feedback.className="feedback";
- if(saved){
-   feedback.classList.add("show",saved.correct?"good":"bad");
-   const strong=document.createElement("strong");strong.textContent=saved.correct?"Верно!":"Не совсем. Правильный ответ: "+q.o[q.a];
-   const explanation=document.createElement("p");explanation.textContent=q.e || "Повтори эту тему в справочнике.";
-   feedback.append(strong,explanation);
- }
- card.appendChild(feedback);
- const controls=document.createElement("div");controls.className="test-controls";
- const prev=document.createElement("button");prev.className="secondary-button";prev.textContent="← Назад";prev.disabled=currentTest.index===0;
- prev.addEventListener("click",()=>{currentTest.index--;renderQuestion();});
- const right=document.createElement("div");right.style.display="flex";right.style.gap="8px";right.style.flexWrap="wrap";
- const finish=document.createElement("button");finish.className="secondary-button";finish.textContent="Завершить и посмотреть итог";finish.addEventListener("click",finishTest);
- const next=document.createElement("button");next.className="primary-button";next.textContent=currentTest.index===currentTest.questions.length-1?"Завершить →":"Следующий →";
- next.addEventListener("click",()=>{if(currentTest.index<currentTest.questions.length-1){currentTest.index++;renderQuestion();}else finishTest();});
- right.append(finish,next);controls.append(prev,right);card.appendChild(controls);
-}
-function chooseAnswer(choice){
- const q=currentTest.questions[currentTest.index],key=keyFor(q);
- if(currentTest.answers[key])return;
- currentTest.answers[key]={choice,correct:choice===q.a,question:q.q,cat:q.cat,topic:q.topic,answer:q.o[q.a],explanation:q.e};
- renderQuestion();
-}
-function aggregateBy(list,field){
- const map=new Map();
- list.forEach(item=>{
-   const name=item[field] || "Без темы";
-   if(!map.has(name))map.set(name,{name,correct:0,answered:0,total:0});
-   const row=map.get(name);row.total++;
-   if(item.answered){row.answered++;if(item.correct)row.correct++;}
- });
- return [...map.values()].filter(x=>x.answered>0).sort((a,b)=>(b.correct/b.answered)-(a.correct/a.answered));
-}
-function accuracy(row){return row.answered?Math.round(row.correct/row.answered*100):0;}
-function saveCurrentAttempt(){
- if(currentTest.saved)return;
- const items=currentTest.questions.map(q=>{
-   const a=currentTest.answers[keyFor(q)];
-   return {cat:q.cat,topic:q.topic,question:q.q,answered:!!a,correct:!!(a&&a.correct),choice:a?a.choice:null};
- });
- const attempted=items.filter(x=>x.answered);
- const correct=attempted.filter(x=>x.correct).length;
- const attempt={date:new Date().toISOString(),category:$("testCategory").value,label:currentTest.label,
-   total:items.length,answered:attempted.length,correct,percent:attempted.length?Math.round(correct/attempted.length*100):0,items};
- const history=safeReadHistory();history.push(attempt);safeWriteHistory(history);
- currentTest.saved=true;
- return attempt;
-}
-function finishTest(){
- if(!currentTest)return;
- const attempt=saveCurrentAttempt();
- const items=currentTest.questions.map(q=>{
-   const a=currentTest.answers[keyFor(q)];
-   return {cat:q.cat,topic:q.topic,answered:!!a,correct:!!(a&&a.correct),question:q.q};
- });
- const answered=items.filter(x=>x.answered).length;
- const correct=items.filter(x=>x.answered&&x.correct).length;
- const percent=answered?Math.round(correct/answered*100):0;
- const topics=aggregateBy(items,"topic");
- const cats=aggregateBy(items,"cat");
- const wrong=currentTest.questions.filter(q=>currentTest.answers[keyFor(q)]&&!currentTest.answers[keyFor(q)].correct);
- renderTestResult({answered,total:items.length,correct,percent,topics,cats,wrong});
-}
-function renderTopicTable(title,rows){
- const wrap=document.createElement("div");
- const h=document.createElement("h3");h.textContent=title;wrap.appendChild(h);
- const table=document.createElement("table");table.className="topic-table";
- const thead=document.createElement("thead");thead.innerHTML="<tr><th>Тема</th><th>Верно</th><th>Точность</th></tr>";table.appendChild(thead);
- const body=document.createElement("tbody");
- rows.forEach(row=>{
-   const tr=document.createElement("tr");
-   const name=document.createElement("td");name.textContent=row.name;
-   const val=document.createElement("td");val.textContent=row.correct+" / "+row.answered;
-   const chart=document.createElement("td");
-   const pct=accuracy(row);const track=document.createElement("div");track.className="mini-track";
-   const bar=document.createElement("span");bar.style.width=pct+"%";track.appendChild(bar);
-   const label=document.createElement("small");label.textContent=pct+"%";label.style.marginLeft="8px";
-   chart.append(track,label);tr.append(name,val,chart);body.appendChild(tr);
- });
- table.appendChild(body);wrap.appendChild(table);return wrap;
-}
-function renderTestResult(data){
- const panel=$("testResult");panel.hidden=false;panel.innerHTML="";
- const head=document.createElement("div");head.className="result-head";
- const ring=document.createElement("div");ring.className="score-ring";ring.style.setProperty("--score",data.percent+"%");
- const score=document.createElement("strong");score.textContent=data.percent+"%";ring.appendChild(score);
- const summary=document.createElement("div");summary.className="result-summary";
- const h=document.createElement("h3");h.textContent=data.percent>=85?"Очень хороший результат":data.percent>=65?"Хорошая основа — есть темы для повтора":"Это начальная диагностика, ошибки помогут выбрать план";
- const p=document.createElement("p");p.textContent="Правильных ответов: "+data.correct+" из "+data.answered+". Отвечено: "+data.answered+" из "+data.total+".";
- const p2=document.createElement("p");p2.textContent=data.total>data.answered?"Точность считается по отвеченным вопросам. Пропущенные не считаются правильными.":"Ты ответил на все вопросы этой попытки.";
- summary.append(h,p,p2);head.append(ring,summary);panel.appendChild(head);
- const stats=document.createElement("div");stats.className="stat-grid";
- [["Вопросов",data.total],["Отвечено",data.answered],["Верно",data.correct],["Точность",data.percent+"%"]].forEach(pair=>{
-   const box=document.createElement("div");box.className="stat-card";const strong=document.createElement("strong");strong.textContent=pair[1];const label=document.createElement("span");label.textContent=pair[0];box.append(strong,label);stats.appendChild(box);
- });
- panel.appendChild(stats);
- if(data.cats.length)panel.appendChild(renderTopicTable("Результат по крупным разделам",data.cats.map(x=>({...x,name:categories[x.name]||x.name}))));
- if(data.topics.length)panel.appendChild(renderTopicTable("Результат по отдельным темам",data.topics));
- const weak=data.topics.filter(x=>x.answered>=1).slice().sort((a,b)=>accuracy(a)-accuracy(b))[0];
- const strongTopic=data.topics.slice().sort((a,b)=>accuracy(b)-accuracy(a))[0];
- if(weak || strongTopic){
-   const note=document.createElement("div");note.className="note-box";
-   note.textContent=(strongTopic?"Лучше всего получилось: "+strongTopic.name+" ("+accuracy(strongTopic)+"%). ":"")+
-     (weak?"Сначала повтори: "+weak.name+" ("+accuracy(weak)+"%).":"");
-   panel.appendChild(note);
- }
- const actions=document.createElement("div");actions.className="result-actions";
- const repeatWrong=document.createElement("button");repeatWrong.className="primary-button";repeatWrong.textContent="Повторить ошибки ("+data.wrong.length+")";repeatWrong.disabled=!data.wrong.length;
- repeatWrong.addEventListener("click",()=>startTest(data.wrong));
- const newTest=document.createElement("button");newTest.className="secondary-button";newTest.textContent="Новая попытка";
- newTest.addEventListener("click",()=>{panel.hidden=true;startTest();});
- const progress=document.createElement("button");progress.className="secondary-button";progress.textContent="Открыть мой прогресс";
- progress.addEventListener("click",()=>switchPage("progress"));
- actions.append(repeatWrong,newTest,progress);panel.appendChild(actions);
- panel.scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("startTest").addEventListener("click",()=>startTest());
-renderQuestion();
-if(bank.length!==148){console.warn("Ожидалось 148 вопросов; найдено:",bank.length);}
-$("clearHistory").addEventListener("click",()=>{
- if(!confirm("Удалить сохранённую историю попыток в этом браузере?"))return;
- safeWriteHistory([]);renderProgress();
-});
-
-function renderProgress(){
- const root=$("progressContent");root.innerHTML="";
- const history=safeReadHistory();
- if(!history.length){
-   const empty=document.createElement("div");empty.className="empty-state";
-   empty.textContent="Пока нет завершённых попыток. Перейди во вкладку «Тест», выбери тему и пройди первую проверку знаний.";
-   root.appendChild(empty);return;
- }
- const allItems=history.flatMap(h=>h.items||[]).filter(x=>x.answered);
- const total=allItems.length,correct=allItems.filter(x=>x.correct).length;
- const pct=total?Math.round(correct/total*100):0;
- const cats=aggregateBy(allItems.map(x=>({...x,answered:true})),"cat");
- const topics=aggregateBy(allItems.map(x=>({...x,answered:true})),"topic");
- const stats=document.createElement("div");stats.className="stat-grid";
- [["Попыток",history.length],["Ответов",total],["Верных",correct],["Общая точность",pct+"%"]].forEach(pair=>{
-   const box=document.createElement("div");box.className="stat-card";const strong=document.createElement("strong");strong.textContent=pair[1];const label=document.createElement("span");label.textContent=pair[0];box.append(strong,label);stats.appendChild(box);
- });root.appendChild(stats);
- const layout=document.createElement("div");layout.className="progress-layout";
- if(cats.length)layout.appendChild(renderTopicTable("Общая статистика по разделам",cats.map(x=>({...x,name:categories[x.name]||x.name}))));
- const topicPanel=document.createElement("div");topicPanel.className="panel progress-card";
- const h=document.createElement("h3");h.textContent="Что повторять в первую очередь";topicPanel.appendChild(h);
- const ranked=topics.filter(x=>x.answered>=2).slice().sort((a,b)=>accuracy(a)-accuracy(b));
- if(!ranked.length){const p=document.createElement("p");p.textContent="Пройди больше вопросов по одной теме — тогда появится более точная оценка.";topicPanel.appendChild(p);}
- else ranked.slice(0,6).forEach(row=>{
-   const item=document.createElement("div");item.style.margin="12px 0";
-   const line=document.createElement("div");line.style.display="flex";line.style.justifyContent="space-between";line.style.gap="8px";
-   const name=document.createElement("strong");name.textContent=row.name;const label=document.createElement("span");label.textContent=accuracy(row)+"%";line.append(name,label);
-   const track=document.createElement("div");track.className="mini-track";track.style.height="10px";const bar=document.createElement("span");bar.style.width=accuracy(row)+"%";track.appendChild(bar);
-   item.append(line,track);topicPanel.appendChild(item);
- });
- layout.appendChild(topicPanel);root.appendChild(layout);
- const historyPanel=document.createElement("section");historyPanel.className="panel progress-card";historyPanel.style.marginTop="16px";
- const hh=document.createElement("h3");hh.textContent="Последние попытки";historyPanel.appendChild(hh);
- const list=document.createElement("div");list.className="history-list";
- history.slice().reverse().slice(0,15).forEach(item=>{
-   const row=document.createElement("div");row.className="history-item";
-   const left=document.createElement("div");const title=document.createElement("strong");title.textContent=item.label||"Тест";
-   const date=document.createElement("small");date.textContent=new Date(item.date).toLocaleString("ru-RU");
-   left.append(title,date);
-   const right=document.createElement("strong");right.textContent=item.percent+"% · "+item.correct+"/"+item.answered;
-   row.append(left,right);list.appendChild(row);
- });
- historyPanel.appendChild(list);root.appendChild(historyPanel);
-}
-renderProgress();
-
-/* Простой режим и локальная версия для повторного посещения без сети. */
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
-})();
-</script>
+<script src="./guide-data.js"></script>
+<script src="./guide-data-2.js"></script>
+<script src="./practice-data.js"></script>
+<script src="./exam-topics.js"></script>
+<script src="./exam-guide.js"></script>
+<script src="./exam-bank.js"></script>
+<script src="./app-v2.js"></script>
 </body>
 </html>
